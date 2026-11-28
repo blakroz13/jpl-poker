@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPL Poker | Season 2026</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f0d;
+  --bg2:#101915;
+  --felt:#113c2f;
+  --panel:#111715;
+  --panel-2:#161f1b;
+  --line:#2d3a34;
+  --gold:#e3bf73;
+  --gold-2:#ffd98e;
+  --cream:#f5eddc;
+  --muted:#a6b2ab;
+  --red:#a53d45;
+  --shadow:0 18px 45px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at top, rgba(227,191,115,.1), transparent 30%),
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,.035), transparent 20%),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.025), transparent 20%),
+    linear-gradient(180deg,var(--bg),#08100d 28%, #091410 100%);
+  color:#f2f4f1;
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+body::before{
+  content:"♠ ♥ ♣ ♦";
+  position:fixed;
+  right:14px;
+  bottom:8px;
+  letter-spacing:10px;
+  font-size:18px;
+  color:rgba(255,255,255,.07);
+  pointer-events:none;
+}
+main{max-width:1200px;margin:auto;padding:22px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit}
+.smallcaps,.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.muted,small{color:var(--muted)}
+.table-felt{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.045), transparent 42%),
+    linear-gradient(145deg, #164a39, #0f2f24 55%, #12392d);
+  border:1px solid rgba(227,191,115,.26);
+  border-radius:28px;
+  box-shadow:var(--shadow), inset 0 0 0 8px rgba(255,255,255,.03), inset 0 0 60px rgba(0,0,0,.28);
+}
+.table-felt::before,
+.table-felt::after{
+  position:absolute;
+  width:126px;height:126px;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:900;
+  color:#1c1510;
+  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold));
+  border:7px dashed rgba(36,24,8,.22);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.table-felt::before{content:"D";right:28px;top:24px;font-size:46px;transform:rotate(12deg)}
+.table-felt::after{content:"♠";left:-26px;bottom:-24px;font-size:54px;opacity:.18;background:linear-gradient(180deg,#fff4d2,#d5a84d);border-style:solid}
+.hero-banner{
+  padding:28px 28px 24px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:18px;
+}
+.banner-content{display:flex;flex-direction:column;gap:14px;min-width:0}
+.jpl-mark{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-badge{
+  width:72px;height:72px;border-radius:18px;
+  background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;place-items:center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  font-size:34px;
+}
+.brand-text h1{font-size:clamp(30px,5vw,52px);line-height:.98;letter-spacing:-1.7px;color:var(--gold-2)}
+.brand-text p{margin-top:6px;color:#d8e1dc;max-width:660px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  background:rgba(0,0,0,.24);
+  border:1px solid rgba(255,255,255,.08);
+  padding:7px 12px;
+  border-radius:999px;
+  color:#e6ece9;
+  backdrop-filter: blur(4px);
+}
+.pill b{color:var(--gold-2)}
+.banner-side{display:grid;gap:10px;align-content:start}
+.card-fan{display:flex;justify-content:flex-end;gap:10px;padding-top:8px}
+.play-card{
+  width:88px;height:122px;border-radius:12px;background:linear-gradient(180deg,#fff,#f1ead9);
+  border:1px solid rgba(0,0,0,.18);box-shadow:0 18px 26px rgba(0,0,0,.26);
+  color:#111;position:relative;padding:10px;font-weight:900;
+}
+.play-card.red{color:var(--red)}
+.play-card:nth-child(1){transform:rotate(-10deg) translateY(10px)}
+.play-card:nth-child(2){transform:rotate(2deg)}
+.play-card:nth-child(3){transform:rotate(11deg) translateY(10px)}
+.play-card .big{position:absolute;inset:auto 0 17px 0;text-align:center;font-size:34px}
+.play-card .corner{font-size:18px;line-height:1.05}
+.meta-chip{
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;
+}
+.meta-chip strong{display:block;color:var(--gold-2);font-size:16px;margin-bottom:4px}
+.section-grid{margin:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile,.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+}
+.tile{
+  position:relative;overflow:hidden;
+}
+.tile::after{
+  content:"";position:absolute;right:-14px;top:-14px;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(227,191,115,.34), transparent 65%);
+}
+.tile strong{display:block;font-size:30px;color:var(--gold-2);margin-top:5px}
+.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.highlight h3{margin:6px 0 4px}
+.highlight .result-line{margin-top:7px;color:#e7ece9}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.nav button, .action-btn, select, input{
+  color:inherit;
+  background:#1a221e;
+  border:1px solid #394840;
+  border-radius:999px;
+  padding:10px 14px;
+}
+.nav button{cursor:pointer}
+.nav button.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#18120b;border-color:var(--gold);font-weight:800}
+input,select{border-radius:12px;background:#141b18}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #9bd1ff;outline-offset:3px}
+.section{display:none}
+.section.active{display:block}
+.section h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:10px}
+.section h2 .icon{font-size:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+tr.lead{background:rgba(227,191,115,.07)}
+td.points{color:var(--gold-2);font-weight:800}
+.name{background:none;border:0;padding:0;text-align:left;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#6b756f;text-underline-offset:3px;cursor:pointer}
+.tag{font-size:11px;color:var(--gold-2);display:block;margin-top:2px}
+.bar{height:7px;background:#2a342f;border-radius:999px;min-width:60px;margin-top:6px;overflow:hidden}
+.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:999px}
+.event{display:grid;grid-template-columns:118px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border:0}
+.upcoming{color:var(--gold-2)}
+.game-btn{padding:9px 12px;border-radius:12px;cursor:pointer}
+.footer{margin:30px 0 10px;color:var(--muted);font-size:12px;text-align:center}
+dialog{width:min(760px,94vw);max-height:90vh;background:var(--panel-2);color:inherit;border:1px solid var(--line);border-radius:20px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.68)}
+.close{float:right;background:#1d2521;border:1px solid var(--line);color:#fff;padding:9px 13px;border-radius:12px;cursor:pointer}
+.statline{display:flex;flex-wrap:wrap;gap:15px;margin:16px 0}
+.statline span{background:#141b18;border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.statline b{color:var(--gold-2)}
+.legend-note{margin-top:8px}
+.subtle{opacity:.9}
+@media (max-width:900px){
+  .hero-banner{grid-template-columns:1fr;gap:14px}
+  .card-fan{justify-content:flex-start}
+  .section-grid{grid-template-columns:1fr 1fr}
+  .highlight-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  main{padding:12px}
+  .hero-banner{padding:18px 16px 14px}
+  .brand-badge{width:58px;height:58px;font-size:28px}
+  .play-card{width:68px;height:96px;padding:8px}.play-card .big{font-size:26px;bottom:12px}.play-card .corner{font-size:15px}
+  .section-grid{grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+  .tile,.panel{padding:13px;border-radius:16px}
+  .tile strong{font-size:24px}
+  .nav{gap:6px}
+  .nav button{font-size:13px;padding:8px 11px}
+  td,th{padding:10px 6px;font-size:13px}
+  .event{grid-template-columns:80px 1fr;gap:8px}
+  .event button{grid-column:2;justify-self:start}
+  .table-felt::before{width:88px;height:88px;font-size:34px;right:10px;top:10px;border-width:5px}
+}
+
+.table-felt::before,.table-felt::after{display:none}
+.hero-banner{grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:12px;padding:28px 24px;text-align:center}
+.banner-content{align-items:center;gap:7px}.banner-content h1{font-size:clamp(28px,5vw,56px);line-height:1;color:var(--gold-2);letter-spacing:-1px}.banner-sub{color:var(--cream)}
+.hand{display:flex;justify-content:center;gap:8px;min-width:0;padding:12px 0}.hand .play-card:nth-child(1){transform:rotate(-9deg)}.hand .play-card:nth-child(2){transform:rotate(9deg)}.play-card .big{inset:0;display:grid;place-items:center}.opposite{position:absolute;right:8px;bottom:8px;transform:rotate(180deg)}
+.dealer{display:grid;place-content:center;width:54px;height:54px;border-radius:50%;background:#f6edda;color:#201d17;border:3px solid #c5a465;box-shadow:0 3px 8px #0007;font-size:22px;font-weight:900;line-height:1}.dealer small{font-size:7px;color:#201d17;letter-spacing:.7px}
+@media(max-width:620px){.hero-banner{grid-template-columns:1fr 1fr;padding:16px 10px;gap:8px}.banner-content{grid-column:1/-1;grid-row:1}.left-hand{grid-column:1;grid-row:2}.right-hand{grid-column:2;grid-row:2}.hand{gap:5px}.hand .play-card{width:58px;height:83px}.hand .play-card .corner{font-size:12px}.hand .play-card .big{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="table-felt hero-banner">
+    <div class="hand left-hand" aria-label="Ace of spades and ace of hearts"><div class="play-card"><div class="corner">A<br>♠</div><div class="big">♠</div><div class="corner opposite">A<br>♠</div></div><div class="play-card red"><div class="corner">A<br>♥</div><div class="big">♥</div><div class="corner opposite">A<br>♥</div></div></div>
+    <div class="banner-content"><div class="eyebrow">2026 Season</div><h1>JPL POKER</h1><p class="banner-sub">Official league leaderboard</p><div class="dealer" aria-label="Dealer button">D<small>DEALER</small></div><small id="progress"></small></div>
+    <div class="hand right-hand" aria-label="Ten of diamonds and five of clubs"><div class="play-card red"><div class="corner">10<br>♦</div><div class="big">♦</div><div class="corner opposite">10<br>♦</div></div><div class="play-card"><div class="corner">5<br>♣</div><div class="big">♣</div><div class="corner opposite">5<br>♣</div></div></div>
+  </section>
+
+  <div class="section-grid" id="hero"></div>
+
+  <div class="highlight-grid" id="recaps"></div>
+
+  <nav class="nav" aria-label="Sections">
+    <button data-tab="ladder" class="active">Season Ladder</button>
+    <button data-tab="results">Game Results</button>
+    <button data-tab="reaper">Grim Reaper</button>
+    <button data-tab="schedule">Schedule</button>
+  </nav>
+
+  <section id="ladder" class="section active panel">
+    <h2><span class="icon">🏆</span>Season Ladder</h2>
+    <div class="tools">
+      <input id="search" placeholder="Find a player" aria-label="Find a player">
+      <select id="sort" aria-label="Sort ladder">
+        <option value="Rank">Season rank</option>
+        <option value="Form (Last 3)">Recent form</option>
+        <option value="Wins">Wins</option>
+        <option value="KO Count">Knockouts</option>
+      </select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Player</th><th class="num">Pts</th><th class="num">Played</th><th class="num">Wins</th><th class="num">KOs</th><th class="num">Form¹</th>
+          </tr>
+        </thead>
+        <tbody id="ladderRows"></tbody>
+      </table>
+    </div>
+    <small class="legend-note">¹ Form = points from each player's last three games played. Tap a player name to view their profile and history.</small>
+  </section>
+
+  <section id="results" class="section panel">
+    <h2><span class="icon">🃏</span>Game Results</h2>
+    <div class="tools"><select id="game" aria-label="Select game"></select></div>
+    <p id="gameSummary" class="muted"></p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Finish</th><th>Player</th><th>Eliminated by</th><th class="num">Points</th></tr>
+        </thead>
+        <tbody id="resultRows"></tbody>
+      </table>
+    </div>
+    <small>Finish shows the position recorded in Results, including any duplicate positions. Guests earn no season points.</small>
+  </section>
+
+  <section id="reaper" class="section panel">
+    <h2><span class="icon">☠</span>Grim Reaper Tracker</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Player</th><th class="num">KOs</th><th>Victims</th></tr>
+        </thead>
+        <tbody id="koRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="schedule" class="section panel">
+    <h2><span class="icon">🎯</span>Event Schedule</h2>
+    <div id="events"></div>
+  </section>
+
+  <div class="footer">JPL Poker · 2026 season · Poker-themed website display built from JPL Database.xlsx</div>
+</main>
+
+<dialog id="profile">
+  <button class="close" onclick="document.getElementById('profile').close()">Close</button>
+  <div id="profileBody"></div>
+</dialog>
+
+<script>
+const DATA = {"Players": [{"PlayerID": "Rob", "PlayerName": "Rob", "IsLeagueMember": true}, {"PlayerID": "Matt", "PlayerName": "Matt", "IsLeagueMember": true}, {"PlayerID": "Shane", "PlayerName": "Shane", "IsLeagueMember": true}, {"PlayerID": "Harry", "PlayerName": "Harry", "IsLeagueMember": true}, {"PlayerID": "Nick R", "PlayerName": "Nick R", "IsLeagueMember": true}, {"PlayerID": "Adam", "PlayerName": "Adam", "IsLeagueMember": true}, {"PlayerID": "Nick P", "PlayerName": "Nick P", "IsLeagueMember": true}, {"PlayerID": "Keith", "PlayerName": "Keith", "IsLeagueMember": true}, {"PlayerID": "Dylan", "PlayerName": "Dylan", "IsLeagueMember": true}, {"PlayerID": "Karl", "PlayerName": "Karl", "IsLeagueMember": true}, {"PlayerID": "Dave", "PlayerName": "Dave", "IsLeagueMember": true}, {"PlayerID": "Kristen", "PlayerName": "Kristen", "IsLeagueMember": true}, {"PlayerID": "Jeff", "PlayerName": "Jeff", "IsLeagueMember": true}, {"PlayerID": "Katie", "PlayerName": "Katie", "IsLeagueMember": true}, {"PlayerID": "Ryan", "PlayerName": "Ryan", "IsLeagueMember": true}, {"PlayerID": "Craig", "PlayerName": "Craig", "IsLeagueMember": true}, {"PlayerID": "Jordan", "PlayerName": "Jordan", "IsLeagueMember": true}, {"PlayerID": "Chase", "PlayerName": "Chase", "IsLeagueMember": true}, {"PlayerID": "Tahlia", "PlayerName": "Tahlia", "IsLeagueMember": true}, {"PlayerID": "Levi", "PlayerName": "Levi", "IsLeagueMember": true}, {"PlayerID": "Jayden", "PlayerName": "Jayden", "IsLeagueMember": false}, {"PlayerID": "Eddie", "PlayerName": "Eddie", "IsLeagueMember": false}, {"PlayerID": "VInnie", "PlayerName": "Vinnie", "IsLeagueMember": false}, {"PlayerID": "Jon", "PlayerName": "Jon", "IsLeagueMember": false}], "Results": [{"GameID": 20260131.0, "PlayerName": "Rob", "FinishPosition": 3.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 19, "LeagueRankInGame": 3}, {"GameID": 20260131.0, "PlayerName": "Matt", "FinishPosition": 9.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 9}, {"GameID": 20260131.0, "PlayerName": "Shane", "FinishPosition": 19.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 19}, {"GameID": 20260131.0, "PlayerName": "Harry", "FinishPosition": 12.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 12}, {"GameID": 20260131.0, "PlayerName": "Nick R", "FinishPosition": 18.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 18}, {"GameID": 20260131.0, "PlayerName": "Adam", "FinishPosition": 16.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 16}, {"GameID": 20260131.0, "PlayerName": "Nick P", "FinishPosition": 14.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 14}, {"GameID": 20260131.0, "PlayerName": "Keith", "FinishPosition": 2.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 22, "LeagueRankInGame": 2}, {"GameID": 20260131.0, "PlayerName": "Dylan", "FinishPosition": 10.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 10}, {"GameID": 20260131.0, "PlayerName": "Karl", "FinishPosition": 20.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 20}, {"GameID": 20260131.0, "PlayerName": "Dave", "FinishPosition": 13.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 13}, {"GameID": 20260131.0, "PlayerName": "Kristen", "FinishPosition": 8.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 8}, {"GameID": 20260131.0, "PlayerName": "Jeff", "FinishPosition": 4.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 17, "LeagueRankInGame": 4}, {"GameID": 20260131.0, "PlayerName": "Katie", "FinishPosition": 17.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 17}, {"GameID": 20260131.0, "PlayerName": "Ryan", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 25, "LeagueRankInGame": 1}, {"GameID": 20260131.0, "PlayerName": "Craig", "FinishPosition": 15.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 15}, {"GameID": 20260131.0, "PlayerName": "Jordan", "FinishPosition": 11.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 11}, {"GameID": 20260131.0, "PlayerName": "Chase", "FinishPosition": 7.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 7}, {"GameID": 20260131.0, "PlayerName": "Tahlia", "FinishPosition": 6.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 6}, {"GameID": 20260131.0, "PlayerName": "Levi", "FinishPosition": 5.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 5}, {"GameID": 20260228.0, "PlayerName": "Dave", "FinishPosition": 16.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 16}, {"GameID": 20260228.0, "PlayerName": "Levi", "FinishPosition": 15.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 15}, {"GameID": 20260228.0, "PlayerName": "Jayden", "FinishPosition": 14.0, "EliminatedBy": "Adam", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20260228.0, "PlayerName": "Keith", "FinishPosition": 14.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 14}, {"GameID": 20260228.0, "PlayerName": "Craig", "FinishPosition": 13.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 13}, {"GameID": 20260228.0, "PlayerName": "Jordan", "FinishPosition": 12.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 12}, {"GameID": 20260228.0, "PlayerName": "Chase", "FinishPosition": 11.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 11}, {"GameID": 20260228.0, "PlayerName": "Nick P", "FinishPosition": 10.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 10}, {"GameID": 20260228.0, "PlayerName": "Rob", "FinishPosition": 9.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 9}, {"GameID": 20260228.0, "PlayerName": "Katie", "FinishPosition": 8.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 8}, {"GameID": 20260228.0, "PlayerName": "Tahlia", "FinishPosition": 7.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 7}, {"GameID": 20260228.0, "PlayerName": "Harry", "FinishPosition": 6.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 6}, {"GameID": 20260228.0, "PlayerName": "Kristen", "FinishPosition": 5.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 5}, {"GameID": 20260228.0, "PlayerName": "Karl", "FinishPosition": 4.0, "EliminatedBy": "Nick R", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 4}, {"GameID": 20260228.0, "PlayerName": "Nick R", "FinishPosition": 3.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 3}, {"GameID": 20260228.0, "PlayerName": "Adam", "FinishPosition": 2.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 18, "LeagueRankInGame": 2}, {"GameID": 20260228.0, "PlayerName": "Ryan", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 21, "LeagueRankInGame": 1}, {"GameID": 20260328.0, "PlayerName": "Rob", "FinishPosition": 19.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 19}, {"GameID": 20260328.0, "PlayerName": "Tahlia", "FinishPosition": 18.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 18}, {"GameID": 20260328.0, "PlayerName": "Kristen", "FinishPosition": 17.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 17}, {"GameID": 20260328.0, "PlayerName": "Jordan", "FinishPosition": 16.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 16}, {"GameID": 20260328.0, "PlayerName": "Harry", "FinishPosition": 15.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 15}, {"GameID": 20260328.0, "PlayerName": "Shane", "FinishPosition": 14.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 14}, {"GameID": 20260328.0, "PlayerName": "Dave", "FinishPosition": 13.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 13}, {"GameID": 20260328.0, "PlayerName": "Matt", "FinishPosition": 12.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 12}, {"GameID": 20260328.0, "PlayerName": "Chase", "FinishPosition": 11.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 11}, {"GameID": 20260328.0, "PlayerName": "Jeff", "FinishPosition": 10.0, "EliminatedBy": "Nick P", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 10}, {"GameID": 20260328.0, "PlayerName": "Katie", "FinishPosition": 9.0, "EliminatedBy": "Nick P", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 9}, {"GameID": 20260328.0, "PlayerName": "Nick R", "FinishPosition": 8.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 8}, {"GameID": 20260328.0, "PlayerName": "Jayden", "FinishPosition": 8.0, "EliminatedBy": "Karl", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20260328.0, "PlayerName": "Dylan", "FinishPosition": 7.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 7}, {"GameID": 20260328.0, "PlayerName": "Karl", "FinishPosition": 6.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 6}, {"GameID": 20260328.0, "PlayerName": "Keith", "FinishPosition": 5.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 5}, {"GameID": 20260328.0, "PlayerName": "Levi", "FinishPosition": 4.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 4}, {"GameID": 20260328.0, "PlayerName": "Nick P", "FinishPosition": 3.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 18, "LeagueRankInGame": 3}, {"GameID": 20260328.0, "PlayerName": "Ryan", "FinishPosition": 2.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 21, "LeagueRankInGame": 2}, {"GameID": 20260328.0, "PlayerName": "Adam", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 24, "LeagueRankInGame": 1}, {"GameID": 20260425.0, "PlayerName": "Levi", "FinishPosition": 18.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 18}, {"GameID": 20260425.0, "PlayerName": "Jordan", "FinishPosition": 17.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 17}, {"GameID": 20260425.0, "PlayerName": "Tahlia", "FinishPosition": 16.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 16}, {"GameID": 20260425.0, "PlayerName": "Nick P", "FinishPosition": 15.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 15}, {"GameID": 20260425.0, "PlayerName": "Dave", "FinishPosition": 14.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 14}, {"GameID": 20260425.0, "PlayerName": "Shane", "FinishPosition": 13.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 13}, {"GameID": 20260425.0, "PlayerName": "Karl", "FinishPosition": 12.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 12}, {"GameID": 20260425.0, "PlayerName": "Kristen", "FinishPosition": 11.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 11}, {"GameID": 20260425.0, "PlayerName": "Ryan", "FinishPosition": 10.0, "EliminatedBy": "Matty", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 10}, {"GameID": 20260425.0, "PlayerName": "Harry", "FinishPosition": 9.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 9}, {"GameID": 20260425.0, "PlayerName": "Matt", "FinishPosition": 8.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 8}, {"GameID": 20260425.0, "PlayerName": "Katie", "FinishPosition": 7.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 7}, {"GameID": 20260425.0, "PlayerName": "Jeff", "FinishPosition": 6.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 6}, {"GameID": 20260425.0, "PlayerName": "Chase", "FinishPosition": 5.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 5}, {"GameID": 20260425.0, "PlayerName": "Nick R", "FinishPosition": 4.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 4}, {"GameID": 20260425.0, "PlayerName": "Rob", "FinishPosition": 3.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 17, "LeagueRankInGame": 3}, {"GameID": 20260425.0, "PlayerName": "Craig", "FinishPosition": 2.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 20, "LeagueRankInGame": 2}, {"GameID": 20260425.0, "PlayerName": "Keith", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 23, "LeagueRankInGame": 1}, {"GameID": 20260523.0, "PlayerName": "Tahlia", "FinishPosition": 20.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 20}, {"GameID": 20260523.0, "PlayerName": "Adam", "FinishPosition": 19.0, "EliminatedBy": "Nick R", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 19}, {"GameID": 20260523.0, "PlayerName": "Nick P", "FinishPosition": 18.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 18}, {"GameID": 20260523.0, "PlayerName": "Matt", "FinishPosition": 17.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 17}, {"GameID": 20260523.0, "PlayerName": "Dave", "FinishPosition": 16.0, "EliminatedBy": "Craig", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 16}, {"GameID": 20260523.0, "PlayerName": "Dylan", "FinishPosition": 15.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 15}, {"GameID": 20260523.0, "PlayerName": "Craig", "FinishPosition": 14.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 14}, {"GameID": 20260523.0, "PlayerName": "Jordan", "FinishPosition": 13.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 13}, {"GameID": 20260523.0, "PlayerName": "Ryan", "FinishPosition": 12.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 12}, {"GameID": 20260523.0, "PlayerName": "Harry", "FinishPosition": 11.0, "EliminatedBy": "Jeff", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 11}, {"GameID": 20260523.0, "PlayerName": "Nick R", "FinishPosition": 10.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 10}, {"GameID": 20260523.0, "PlayerName": "Jeff", "FinishPosition": 9.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 9}, {"GameID": 20260523.0, "PlayerName": "Keith", "FinishPosition": 8.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 8}, {"GameID": 20260523.0, "PlayerName": "Rob", "FinishPosition": 7.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 7}, {"GameID": 20260523.0, "PlayerName": "Kristen", "FinishPosition": 6.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 6}, {"GameID": 20260523.0, "PlayerName": "Chase", "FinishPosition": 5.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 5}, {"GameID": 20260523.0, "PlayerName": "Katie", "FinishPosition": 4.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 17, "LeagueRankInGame": 4}, {"GameID": 20260523.0, "PlayerName": "Karl", "FinishPosition": 3.0, "EliminatedBy": "Levi", "IsLeagueMember": true, "PointsAwarded": 19, "LeagueRankInGame": 3}, {"GameID": 20260523.0, "PlayerName": "Shane", "FinishPosition": 2.0, "EliminatedBy": "Levi", "IsLeagueMember": true, "PointsAwarded": 22, "LeagueRankInGame": 2}, {"GameID": 20260523.0, "PlayerName": "Levi", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 25, "LeagueRankInGame": 1}, {"GameID": 20260627.0, "PlayerName": "Chase", "FinishPosition": 17.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 17}, {"GameID": 20260627.0, "PlayerName": "Karl", "FinishPosition": 16.0, "EliminatedBy": "Levi", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 16}, {"GameID": 20260627.0, "PlayerName": "Keith", "FinishPosition": 15.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 15}, {"GameID": 20260627.0, "PlayerName": "Tahlia", "FinishPosition": 14.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 14}, {"GameID": 20260627.0, "PlayerName": "Matt", "FinishPosition": 13.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 13}, {"GameID": 20260627.0, "PlayerName": "Rob", "FinishPosition": 12.0, "EliminatedBy": "Dave", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 12}, {"GameID": 20260627.0, "PlayerName": "Adam", "FinishPosition": 11.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 11}, {"GameID": 20260627.0, "PlayerName": "Kristen", "FinishPosition": 10.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 10}, {"GameID": 20260627.0, "PlayerName": "Levi", "FinishPosition": 9.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 9}, {"GameID": 20260627.0, "PlayerName": "Jordan", "FinishPosition": 8.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 8}, {"GameID": 20260627.0, "PlayerName": "Dave", "FinishPosition": 7.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 7}, {"GameID": 20260627.0, "PlayerName": "Nick P", "FinishPosition": 6.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 6}, {"GameID": 20260627.0, "PlayerName": "Harry", "FinishPosition": 5.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 5}, {"GameID": 20260627.0, "PlayerName": "Shane", "FinishPosition": 4.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 4}, {"GameID": 20260627.0, "PlayerName": "Ryan", "FinishPosition": 3.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 3}, {"GameID": 20260627.0, "PlayerName": "Katie", "FinishPosition": 2.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 19, "LeagueRankInGame": 2}, {"GameID": 20260627.0, "PlayerName": "Dylan", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 22, "LeagueRankInGame": 1}, {"GameID": 20260725.0, "PlayerName": "Levi", "FinishPosition": 15.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 15}, {"GameID": 20260725.0, "PlayerName": "Shane", "FinishPosition": 14.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 14}, {"GameID": 20260725.0, "PlayerName": "Kristen", "FinishPosition": 13.0, "EliminatedBy": "Jordan", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 13}, {"GameID": 20260725.0, "PlayerName": "Adam", "FinishPosition": 12.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 12}, {"GameID": 20260725.0, "PlayerName": "Harry", "FinishPosition": 11.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 11}, {"GameID": 20260725.0, "PlayerName": "Katie", "FinishPosition": 10.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 10}, {"GameID": 20260725.0, "PlayerName": "Ryan", "FinishPosition": 9.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 9}, {"GameID": 20260725.0, "PlayerName": "Jordan", "FinishPosition": 8.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 8}, {"GameID": 20260725.0, "PlayerName": "Nick P", "FinishPosition": 7.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 7}, {"GameID": 20260725.0, "PlayerName": "Rob", "FinishPosition": 6.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 6}, {"GameID": 20260725.0, "PlayerName": "Nick R", "FinishPosition": 5.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 5}, {"GameID": 20260725.0, "PlayerName": "Chase", "FinishPosition": 4.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 4}, {"GameID": 20260725.0, "PlayerName": "Dave", "FinishPosition": 3.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 3}, {"GameID": 20260725.0, "PlayerName": "Keith", "FinishPosition": 2.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 17, "LeagueRankInGame": 2}, {"GameID": 20260725.0, "PlayerName": "Matt", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 20, "LeagueRankInGame": 1}, {"GameID": 20260829.0, "PlayerName": "Karl", "FinishPosition": 17.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 17}, {"GameID": 20260829.0, "PlayerName": "Keith", "FinishPosition": 16.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 16}, {"GameID": 20260829.0, "PlayerName": "Tahlia", "FinishPosition": 15.0, "EliminatedBy": "Katie", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 15}, {"GameID": 20260829.0, "PlayerName": "Shane", "FinishPosition": 14.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 14}, {"GameID": 20260829.0, "PlayerName": "Rob", "FinishPosition": 13.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 13}, {"GameID": 20260829.0, "PlayerName": "Jon", "FinishPosition": 13.0, "EliminatedBy": "Ryan", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20260829.0, "PlayerName": "Jordan", "FinishPosition": 12.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 12}, {"GameID": 20260829.0, "PlayerName": "Matt", "FinishPosition": 11.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 11}, {"GameID": 20260829.0, "PlayerName": "Katie", "FinishPosition": 10.0, "EliminatedBy": "N/A", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 10}, {"GameID": 20260829.0, "PlayerName": "Ryan", "FinishPosition": 9.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 9}, {"GameID": 20260829.0, "PlayerName": "Levi", "FinishPosition": 8.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 8}, {"GameID": 20260829.0, "PlayerName": "Dave", "FinishPosition": 7.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 7}, {"GameID": 20260829.0, "PlayerName": "Dylan", "FinishPosition": 6.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 6}, {"GameID": 20260829.0, "PlayerName": "Nick R", "FinishPosition": 5.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 5}, {"GameID": 20260829.0, "PlayerName": "Chase", "FinishPosition": 4.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 4}, {"GameID": 20260829.0, "PlayerName": "Harry", "FinishPosition": 3.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 3}, {"GameID": 20260829.0, "PlayerName": "Kristen", "FinishPosition": 2.0, "EliminatedBy": "Adam", "IsLeagueMember": true, "PointsAwarded": 19, "LeagueRankInGame": 2}, {"GameID": 20260829.0, "PlayerName": "Adam", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 22, "LeagueRankInGame": 1}, {"GameID": 20260926.0, "PlayerName": "Adam", "FinishPosition": 17.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 17}, {"GameID": 20260926.0, "PlayerName": "Jordan", "FinishPosition": 16.0, "EliminatedBy": "Tahlia", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 16}, {"GameID": 20260926.0, "PlayerName": "Eddie", "FinishPosition": 16.0, "EliminatedBy": "Keith", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20260926.0, "PlayerName": "Craig", "FinishPosition": 15.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 15}, {"GameID": 20260926.0, "PlayerName": "Levi", "FinishPosition": 14.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 14}, {"GameID": 20260926.0, "PlayerName": "Tahlia", "FinishPosition": 13.0, "EliminatedBy": "Dave", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 13}, {"GameID": 20260926.0, "PlayerName": "Katie", "FinishPosition": 12.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 12}, {"GameID": 20260926.0, "PlayerName": "Karl", "FinishPosition": 11.0, "EliminatedBy": "Keith", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 11}, {"GameID": 20260926.0, "PlayerName": "Harry", "FinishPosition": 10.0, "EliminatedBy": "Kristen", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 10}, {"GameID": 20260926.0, "PlayerName": "Nick R", "FinishPosition": 9.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 9}, {"GameID": 20260926.0, "PlayerName": "Dave", "FinishPosition": 8.0, "EliminatedBy": "Nick P", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 8}, {"GameID": 20260926.0, "PlayerName": "Rob", "FinishPosition": 7.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 7}, {"GameID": 20260926.0, "PlayerName": "Kristen", "FinishPosition": 6.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 6}, {"GameID": 20260926.0, "PlayerName": "Ryan", "FinishPosition": 5.0, "EliminatedBy": "Matt", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 5}, {"GameID": 20260926.0, "PlayerName": "Nick P", "FinishPosition": 4.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 4}, {"GameID": 20260926.0, "PlayerName": "Keith", "FinishPosition": 3.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 3}, {"GameID": 20260926.0, "PlayerName": "Matt", "FinishPosition": 2.0, "EliminatedBy": "Shane", "IsLeagueMember": true, "PointsAwarded": 19, "LeagueRankInGame": 2}, {"GameID": 20260926.0, "PlayerName": "Shane", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 22, "LeagueRankInGame": 1}, {"GameID": 20261031.0, "PlayerName": "Vinnie", "FinishPosition": 19.0, "EliminatedBy": "Jon", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20261031.0, "PlayerName": "Shane", "FinishPosition": 19.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 1, "LeagueRankInGame": 19}, {"GameID": 20261031.0, "PlayerName": "Keith", "FinishPosition": 18.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 2, "LeagueRankInGame": 18}, {"GameID": 20261031.0, "PlayerName": "Levi", "FinishPosition": 17.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 3, "LeagueRankInGame": 17}, {"GameID": 20261031.0, "PlayerName": "Kristen", "FinishPosition": 16.0, "EliminatedBy": "Dylan", "IsLeagueMember": true, "PointsAwarded": 4, "LeagueRankInGame": 16}, {"GameID": 20261031.0, "PlayerName": "Matt", "FinishPosition": 15.0, "EliminatedBy": "Jon", "IsLeagueMember": true, "PointsAwarded": 5, "LeagueRankInGame": 15}, {"GameID": 20261031.0, "PlayerName": "Tahlia", "FinishPosition": 14.0, "EliminatedBy": "Chase", "IsLeagueMember": true, "PointsAwarded": 6, "LeagueRankInGame": 14}, {"GameID": 20261031.0, "PlayerName": "Craig", "FinishPosition": 13.0, "EliminatedBy": "Dave", "IsLeagueMember": true, "PointsAwarded": 7, "LeagueRankInGame": 13}, {"GameID": 20261031.0, "PlayerName": "Nick P", "FinishPosition": 12.0, "EliminatedBy": "Karl", "IsLeagueMember": true, "PointsAwarded": 8, "LeagueRankInGame": 12}, {"GameID": 20261031.0, "PlayerName": "Dylan", "FinishPosition": 11.0, "EliminatedBy": "Jon", "IsLeagueMember": true, "PointsAwarded": 9, "LeagueRankInGame": 11}, {"GameID": 20261031.0, "PlayerName": "Jordan", "FinishPosition": 10.0, "EliminatedBy": "Ryan", "IsLeagueMember": true, "PointsAwarded": 10, "LeagueRankInGame": 10}, {"GameID": 20261031.0, "PlayerName": "Adam", "FinishPosition": 9.0, "EliminatedBy": "Jon", "IsLeagueMember": true, "PointsAwarded": 11, "LeagueRankInGame": 9}, {"GameID": 20261031.0, "PlayerName": "Karl", "FinishPosition": 8.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 12, "LeagueRankInGame": 8}, {"GameID": 20261031.0, "PlayerName": "Katie", "FinishPosition": 7.0, "EliminatedBy": "Jeff", "IsLeagueMember": true, "PointsAwarded": 13, "LeagueRankInGame": 7}, {"GameID": 20261031.0, "PlayerName": "Chase", "FinishPosition": 6.0, "EliminatedBy": "Rob", "IsLeagueMember": true, "PointsAwarded": 14, "LeagueRankInGame": 6}, {"GameID": 20261031.0, "PlayerName": "Jeff", "FinishPosition": 5.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 15, "LeagueRankInGame": 5}, {"GameID": 20261031.0, "PlayerName": "Dave", "FinishPosition": 4.0, "EliminatedBy": "Jon", "IsLeagueMember": true, "PointsAwarded": 16, "LeagueRankInGame": 4}, {"GameID": 20261031.0, "PlayerName": "Rob", "FinishPosition": 3.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 18, "LeagueRankInGame": 3}, {"GameID": 20261031.0, "PlayerName": "Jon", "FinishPosition": 3.0, "EliminatedBy": "Harry", "IsLeagueMember": false, "PointsAwarded": 0, "LeagueRankInGame": null}, {"GameID": 20261031.0, "PlayerName": "Ryan", "FinishPosition": 2.0, "EliminatedBy": "Harry", "IsLeagueMember": true, "PointsAwarded": 21, "LeagueRankInGame": 2}, {"GameID": 20261031.0, "PlayerName": "Harry", "FinishPosition": 1.0, "EliminatedBy": null, "IsLeagueMember": true, "PointsAwarded": 24, "LeagueRankInGame": 1}], "Schedule": [{"GameID": 20260131.0, "GameNumber": 1.0, "Date": "2026-01-31", "Host": "Matty", "Status": "Completed", "GameType": "Pineapple until the break"}, {"GameID": 20260228.0, "GameNumber": 2.0, "Date": "2026-02-28", "Host": "Rob", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20260328.0, "GameNumber": 3.0, "Date": "2026-03-28", "Host": "Adam & Katie", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20260425.0, "GameNumber": 4.0, "Date": "2026-04-25", "Host": "Matty", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20260523.0, "GameNumber": 5.0, "Date": "2026-05-23", "Host": "Rob", "Status": "Completed", "GameType": "Pineapple until the break"}, {"GameID": 20260627.0, "GameNumber": 6.0, "Date": "2026-06-27", "Host": "Matty", "Status": "Completed", "GameType": "Deepstack Freezeout"}, {"GameID": 20260725.0, "GameNumber": 7.0, "Date": "2026-07-25", "Host": "Rob", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20260829.0, "GameNumber": 8.0, "Date": "2026-08-29", "Host": "Matty", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20260926.0, "GameNumber": 9.0, "Date": "2026-09-26", "Host": "Rob", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20261031.0, "GameNumber": 10.0, "Date": "2026-10-31", "Host": "Matty", "Status": "Completed", "GameType": "Standard"}, {"GameID": 20261128.0, "GameNumber": 11.0, "Date": "2026-11-28", "Host": "Rob", "Status": "Upcoming", "GameType": "Pineapple until the break"}, {"GameID": 20261212.0, "GameNumber": 12.0, "Date": "2026-12-12", "Host": "Rob", "Status": "Upcoming", "GameType": "Double Chips, Double Points, Double Buy In"}], "Games": [{"GameID": 20260131.0, "TournamentPrizePool": 400, "SeasonPoolToDate": 600, "MysteryPoolToDate": 100}, {"GameID": 20260228.0, "TournamentPrizePool": 340, "SeasonPoolToDate": 1080, "MysteryPoolToDate": 180}, {"GameID": 20260328.0, "TournamentPrizePool": 400, "SeasonPoolToDate": 1650, "MysteryPoolToDate": 275}, {"GameID": 20260425.0, "TournamentPrizePool": 360, "SeasonPoolToDate": 2190, "MysteryPoolToDate": 365}, {"GameID": 20260523.0, "TournamentPrizePool": 400, "SeasonPoolToDate": 2790, "MysteryPoolToDate": 465}, {"GameID": 20260627.0, "TournamentPrizePool": 340, "SeasonPoolToDate": 3300, "MysteryPoolToDate": 550}, {"GameID": 20260725.0, "TournamentPrizePool": 300, "SeasonPoolToDate": 3750, "MysteryPoolToDate": 625}, {"GameID": 20260829.0, "TournamentPrizePool": 360, "SeasonPoolToDate": 4260, "MysteryPoolToDate": 710}, {"GameID": 20260926.0, "TournamentPrizePool": 360, "SeasonPoolToDate": 4770, "MysteryPoolToDate": 795}, {"GameID": 20261031.0, "TournamentPrizePool": 420, "SeasonPoolToDate": 5340, "MysteryPoolToDate": 890}, {"GameID": 20261128.0, "TournamentPrizePool": 0, "SeasonPoolToDate": 5340, "MysteryPoolToDate": 890}, {"GameID": 20261212.0, "TournamentPrizePool": 0, "SeasonPoolToDate": 5340, "MysteryPoolToDate": 890}], "Leaderboard": [{"Rank": 8, "DisplayName": "Adam", "Points": 94, "Games Played": 9, "Wins": 2, "KO Count": 14, "PlayerName": "Adam", "Form (Last 3)": 34, "Reaper": null}, {"Rank": 6, "DisplayName": "Chase", "Points": 100, "Games Played": 9, "Wins": 0, "KO Count": 10, "PlayerName": "Chase", "Form (Last 3)": 40, "Reaper": null}, {"Rank": 20, "DisplayName": "Craig", "Points": 47, "Games Played": 6, "Wins": 0, "KO Count": 7, "PlayerName": "Craig", "Form (Last 3)": 17, "Reaper": null}, {"Rank": 11, "DisplayName": "Dave", "Points": 88, "Games Played": 10, "Wins": 0, "KO Count": 3, "PlayerName": "Dave", "Form (Last 3)": 37, "Reaper": null}, {"Rank": 16, "DisplayName": "Dylan", "Points": 73, "Games Played": 6, "Wins": 1, "KO Count": 13, "PlayerName": "Dylan", "Form (Last 3)": 43, "Reaper": null}, {"Rank": 3, "DisplayName": "Harry", "Points": 111, "Games Played": 10, "Wins": 1, "KO Count": 9, "PlayerName": "Harry", "Form (Last 3)": 48, "Reaper": null}, {"Rank": 17, "DisplayName": "Jeff", "Points": 67, "Games Played": 5, "Wins": 0, "KO Count": 2, "PlayerName": "Jeff", "Form (Last 3)": 40, "Reaper": null}, {"Rank": 18, "DisplayName": "Jordan", "Points": 65, "Games Played": 10, "Wins": 0, "KO Count": 1, "PlayerName": "Jordan", "Form (Last 3)": 18, "Reaper": null}, {"Rank": 15, "DisplayName": "Karl", "Points": 76, "Games Played": 9, "Wins": 0, "KO Count": 8, "PlayerName": "Karl", "Form (Last 3)": 20, "Reaper": null}, {"Rank": 5, "DisplayName": "Katie", "Points": 105, "Games Played": 10, "Wins": 0, "KO Count": 9, "PlayerName": "Katie", "Form (Last 3)": 27, "Reaper": null}, {"Rank": 2, "DisplayName": "Keith", "Points": 116, "Games Played": 10, "Wins": 1, "KO Count": 18, "PlayerName": "Keith", "Form (Last 3)": 20, "Reaper": "☠️ GRIM REAPER"}, {"Rank": 7, "DisplayName": "Kristen", "Points": 97, "Games Played": 10, "Wins": 0, "KO Count": 9, "PlayerName": "Kristen", "Form (Last 3)": 35, "Reaper": null}, {"Rank": 12, "DisplayName": "Levi", "Points": 87, "Games Played": 10, "Wins": 1, "KO Count": 3, "PlayerName": "Levi", "Form (Last 3)": 17, "Reaper": null}, {"Rank": 9, "DisplayName": "Matt", "Points": 91, "Games Played": 9, "Wins": 1, "KO Count": 12, "PlayerName": "Matt", "Form (Last 3)": 31, "Reaper": null}, {"Rank": 13, "DisplayName": "Nick P", "Points": 82, "Games Played": 9, "Wins": 0, "KO Count": 3, "PlayerName": "Nick P", "Form (Last 3)": 31, "Reaper": null}, {"Rank": 10, "DisplayName": "Nick R", "Points": 89, "Games Played": 8, "Wins": 0, "KO Count": 2, "PlayerName": "Nick R", "Form (Last 3)": 33, "Reaper": null}, {"Rank": 4, "DisplayName": "Rob", "Points": 109, "Games Played": 10, "Wins": 0, "KO Count": 11, "PlayerName": "Rob", "Form (Last 3)": 34, "Reaper": null}, {"Rank": 1, "DisplayName": "Ryan", "Points": 151, "Games Played": 10, "Wins": 2, "KO Count": 15, "PlayerName": "Ryan", "Form (Last 3)": 43, "Reaper": null}, {"Rank": 14, "DisplayName": "Shane", "Points": 79, "Games Played": 9, "Wins": 1, "KO Count": 10, "PlayerName": "Shane", "Form (Last 3)": 27, "Reaper": null}, {"Rank": 19, "DisplayName": "Tahlia", "Points": 49, "Games Played": 9, "Wins": 0, "KO Count": 8, "PlayerName": "Tahlia", "Form (Last 3)": 14, "Reaper": null}], "Knockouts": [{"Player": "Adam", "Display Name": "Adam", "Total Eliminations": 14, "Victims list": "Karl x 2, Jayden x 1, Keith x 2, Jordan x 2, Dylan x 2, Levi x 1, Nick P x 1, Ryan x 1, Chase x 1, Kristen x 1"}, {"Player": "Chase", "Display Name": "Chase", "Total Eliminations": 10, "Victims list": "Shane x 2, Nick R x 1, Katie x 1, Craig x 1, Levi x 2, Matt x 1, Ryan x 1, Tahlia x 1"}, {"Player": "Craig", "Display Name": "Craig", "Total Eliminations": 7, "Victims list": "Nick P x 1, Shane x 1, Karl x 1, Harry x 1, Nick R x 1, Rob x 1, Dave x 1"}, {"Player": "Dave", "Display Name": "Dave", "Total Eliminations": 3, "Victims list": "Rob x 1, Tahlia x 1, Craig x 1"}, {"Player": "Dylan", "Display Name": "Dylan", "Total Eliminations": 13, "Victims list": "Craig x 1, Matt x 1, Chase x 1, Tahlia x 1, Adam x 1, Kristen x 2, Levi x 1, Ryan x 1, Katie x 1, Keith x 1, Shane x 1, Jordan x 1"}, {"Player": "Eddie", "Display Name": "Eddie", "Total Eliminations": 0, "Victims list": "No confirmed kills"}, {"Player": "Harry", "Display Name": "Harry", "Total Eliminations": 9, "Victims list": "Nick P x 1, Jordan x 1, Rob x 2, Nick R x 1, Karl x 1, Jeff x 1, Jon x 1, Ryan x 1"}, {"Player": "Jayden", "Display Name": "Jayden", "Total Eliminations": 0, "Victims list": "No confirmed kills"}, {"Player": "Jeff", "Display Name": "Jeff", "Total Eliminations": 2, "Victims list": "Harry x 1, Katie x 1"}, {"Player": "Jon", "Display Name": "Jon", "Total Eliminations": 5, "Victims list": "Vinnie x 1, Matt x 1, Dylan x 1, Adam x 1, Dave x 1"}, {"Player": "Jordan", "Display Name": "Jordan", "Total Eliminations": 1, "Victims list": "Kristen x 1"}, {"Player": "Karl", "Display Name": "Karl", "Total Eliminations": 8, "Victims list": "Nick P x 2, Rob x 1, Jayden x 1, Kristen x 1, Chase x 1, Katie x 1, Keith x 1"}, {"Player": "Katie", "Display Name": "Katie", "Total Eliminations": 9, "Victims list": "Shane x 2, Levi x 1, Matt x 2, Jeff x 1, Keith x 1, Nick P x 1, Tahlia x 1"}, {"Player": "Keith", "Display Name": "Keith", "Total Eliminations": 18, "Victims list": "Rob x 1, Jeff x 2, Chase x 3, Tahlia x 3, Nick R x 2, Jordan x 1, Matt x 1, Craig x 1, Katie x 1, Ryan x 1, Eddie x 1, Karl x 1"}, {"Player": "Kristen", "Display Name": "Kristen", "Total Eliminations": 9, "Victims list": "Craig x 1, Chase x 2, Rob x 1, Nick R x 1, Dave x 1, Harry x 2, Adam x 1"}, {"Player": "Levi", "Display Name": "Levi", "Total Eliminations": 3, "Victims list": "Karl x 2, Shane x 1"}, {"Player": "Matt", "Display Name": "Matt", "Total Eliminations": 12, "Victims list": "Adam x 1, Dave x 2, Katie x 1, Harry x 2, Jordan x 1, Nick P x 1, Rob x 1, Keith x 1, Nick R x 1, Ryan x 1"}, {"Player": "Nick P", "Display Name": "Nick P", "Total Eliminations": 3, "Victims list": "Jeff x 1, Katie x 1, Dave x 1"}, {"Player": "Nick R", "Display Name": "Nick R", "Total Eliminations": 2, "Victims list": "Karl x 1, Adam x 1"}, {"Player": "Rob", "Display Name": "Rob", "Total Eliminations": 11, "Victims list": "Jordan x 2, Dave x 1, Kristen x 1, Dylan x 1, Ryan x 1, Adam x 1, Levi x 2, Shane x 1, Chase x 1"}, {"Player": "Ryan", "Display Name": "Ryan", "Total Eliminations": 15, "Victims list": "Keith x 1, Levi x 2, Dave x 2, Katie x 1, Tahlia x 1, Harry x 2, Kristen x 1, Nick R x 1, Adam x 1, Jon x 1, Craig x 1, Jordan x 1"}, {"Player": "Shane", "Display Name": "Shane", "Total Eliminations": 10, "Victims list": "Kristen x 2, Tahlia x 1, Rob x 2, Katie x 1, Dave x 1, Nick P x 1, Keith x 1, Matt x 1"}, {"Player": "Tahlia", "Display Name": "Tahlia", "Total Eliminations": 8, "Victims list": "Matt x 1, Harry x 1, Nick P x 1, Dylan x 1, Kristen x 1, Keith x 1, Karl x 1, Jordan x 1"}, {"Player": "VInnie", "Display Name": null, "Total Eliminations": null, "Victims list": null}]};
+</script>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=x=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD',maximumFractionDigits:0}).format(x), date=x=>new Date(x+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+const done=DATA.Schedule.filter(x=>x.Status==='Completed'), upcoming=DATA.Schedule.filter(x=>x.Status==='Upcoming'), last=done.at(-1), next=upcoming[0], g=id=>DATA.Games.find(x=>x.GameID===id), rr=id=>DATA.Results.filter(x=>x.GameID===id).sort((a,b)=>a.FinishPosition-b.FinishPosition), ladder=DATA.Leaderboard.slice().sort((a,b)=>a.Rank-b.Rank), kos=DATA.Knockouts.slice().filter(x=>x['Total Eliminations']!=null).sort((a,b)=>b['Total Eliminations']-a['Total Eliminations']);
+const name=n=>`<button class="name" data-player="${esc(n)}">${esc(n)}</button>`;
+const tile=(label,val,sub)=>`<div class="tile"><div class="eyebrow">${label}</div><strong>${esc(val)}</strong><small>${esc(sub)}</small></div>`;
+let lastR=rr(last.GameID), counts={};
+lastR.forEach(r=>{if(r.EliminatedBy)counts[r.EliminatedBy]=(counts[r.EliminatedBy]||0)+1});
+let reaper=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0] || ['—',0];
+$('progress').textContent=`${done.length} of ${DATA.Schedule.length} games completed`;
+$('hero').innerHTML=
+  tile('Season prize pool',money(g(last.GameID).SeasonPoolToDate),'League season pool so far')+
+  tile('Mystery bounty',money(g(last.GameID).MysteryPoolToDate),'Current bounty pool')+
+  tile('Current chip leader',ladder[0].DisplayName,ladder[0].Points+' season points')+
+  tile('Dealer button watch',next ? ('Round '+next.GameNumber) : 'Season complete', next ? (date(next.Date)+' · '+next.Host) : 'No upcoming event');
+$('recaps').innerHTML=`
+  <div class="panel highlight">
+    <div class="eyebrow">Last game · ${date(last.Date)}</div>
+    <h3>🏆 ${esc(lastR.find(r=>r.FinishPosition===1)?.PlayerName)} took the pot</h3>
+    <p class="result-line">${money(g(last.GameID).TournamentPrizePool)} tournament pool · ${esc(reaper[0])} scored ${reaper[1]} knockout${reaper[1]===1?'':'s'}</p>
+  </div>
+  <div class="panel highlight">
+    <div class="eyebrow">Season spotlight</div>
+    <h3>☠ ${esc(kos[0].Player)} leads the Grim Reaper race</h3>
+    <p class="result-line">${kos[0]['Total Eliminations']} total eliminations · ${esc(next ? ('Next up: '+date(next.Date)+' at '+next.Host) : 'Season complete')}</p>
+  </div>`;
+
+function showLadder(){
+  let k=$('sort').value,q=$('search').value.toLowerCase();
+  $('ladderRows').innerHTML=ladder
+    .filter(r=>r.DisplayName.toLowerCase().includes(q))
+    .sort((a,b)=>k==='Rank'?a.Rank-b.Rank:b[k]-a[k]||a.Rank-b.Rank)
+    .map(r=>`<tr class="${r.Rank===1?'lead':''}">
+      <td>${r.Rank<=3?['🥇','🥈','🥉'][r.Rank-1]:r.Rank}</td>
+      <td>${name(r.PlayerName)}${r.Reaper?'<span class="tag">☠ Grim Reaper</span>':''}</td>
+      <td class="num points">${r.Points}</td>
+      <td class="num">${r['Games Played']}</td>
+      <td class="num">${r.Wins}</td>
+      <td class="num">${r['KO Count']}</td>
+      <td class="num">${r['Form (Last 3)']}</td>
+    </tr>`).join('') || '<tr><td colspan="7">No matching players.</td></tr>';
+}
+$('sort').onchange=showLadder;$('search').oninput=showLadder;showLadder();
+
+$('game').innerHTML=done.slice().reverse().map(r=>`<option value="${r.GameID}">Round ${r.GameNumber} · ${date(r.Date)}</option>`).join('');
+function showResults(){
+  let id=+$('game').value,r=rr(id);
+  $('gameSummary').textContent=`${r.length} players · ${money(g(id).TournamentPrizePool)} tournament pot`;
+  $('resultRows').innerHTML=r.map(x=>`<tr>
+    <td>${x.FinishPosition}</td>
+    <td>${name(x.PlayerName)}${x.IsLeagueMember?'':'<span class="tag">Guest</span>'}</td>
+    <td>${esc(x.EliminatedBy)}</td>
+    <td class="num points">${x.PointsAwarded}</td>
+  </tr>`).join('');
+}
+$('game').onchange=showResults;showResults();
+
+$('koRows').innerHTML=kos.map((r,i)=>`<tr>
+  <td>${i+1}</td>
+  <td>${name(r.Player)}<div class="bar"><i style="width:${r['Total Eliminations']/kos[0]['Total Eliminations']*100}%"></i></div></td>
+  <td class="num points">${r['Total Eliminations']}</td>
+  <td><small>${esc(r['Victims list'])}</small></td>
+</tr>`).join('');
+
+$('events').innerHTML=DATA.Schedule.map(r=>`<div class="event">
+  <div><strong>${date(r.Date)}</strong><div class="eyebrow">Round ${r.GameNumber}</div></div>
+  <div><b>${esc(r.Host)}</b><div class="muted">${esc(r.GameType)}</div><small class="${r.Status==='Upcoming'?'upcoming':''}">${esc(r.Status)}</small></div>
+  ${r.Status==='Completed'?`<button class="game-btn" data-game="${r.GameID}">View Results</button>`:''}
+</div>`).join('');
+
+function tab(t){
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===t));
+}
+function profile(n){
+  let l=ladder.find(x=>x.PlayerName===n),h=DATA.Results.filter(x=>x.PlayerName===n).sort((a,b)=>b.GameID-a.GameID), k=kos.find(x=>x.Player===n);
+  $('profileBody').innerHTML=`
+    <div class="eyebrow">Player profile</div>
+    <h2>${esc(n)}</h2>
+    <div class="statline">
+      <span>Rank <b>${l?.Rank??'Guest'}</b></span>
+      <span>Points <b>${l?.Points??0}</b></span>
+      <span>Games <b>${h.length}</b></span>
+      <span>KOs <b>${k?.['Total Eliminations']??0}</b></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Game</th><th>Finish</th><th>Points</th><th>Eliminated by</th></tr></thead>
+        <tbody>${h.map(r=>`<tr><td>${date(DATA.Schedule.find(s=>s.GameID===r.GameID).Date)}</td><td>${r.FinishPosition}</td><td>${r.PointsAwarded}</td><td>${esc(r.EliminatedBy)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  $('profile').showModal();
+}
+
+document.addEventListener('click',e=>{
+  let b=e.target.closest('button');
+  if(!b) return;
+  if(b.dataset.tab) tab(b.dataset.tab);
+  if(b.dataset.player) profile(b.dataset.player);
+  if(b.dataset.game){ tab('results'); $('game').value=b.dataset.game; showResults(); }
+});
+</script>
+</body>
+</html>
