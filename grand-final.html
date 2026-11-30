@@ -1,0 +1,202 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JPL Poker | Grand Final 2026</title><style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f0d;
+  --bg2:#101915;
+  --felt:#113c2f;
+  --panel:#111715;
+  --panel-2:#161f1b;
+  --line:#2d3a34;
+  --gold:#e3bf73;
+  --gold-2:#ffd98e;
+  --cream:#f5eddc;
+  --muted:#a6b2ab;
+  --red:#a53d45;
+  --shadow:0 18px 45px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at top, rgba(227,191,115,.1), transparent 30%),
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,.035), transparent 20%),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.025), transparent 20%),
+    linear-gradient(180deg,var(--bg),#08100d 28%, #091410 100%);
+  color:#f2f4f1;
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+body::before{
+  content:"♠ ♥ ♣ ♦";
+  position:fixed;
+  right:14px;
+  bottom:8px;
+  letter-spacing:10px;
+  font-size:18px;
+  color:rgba(255,255,255,.07);
+  pointer-events:none;
+}
+main{max-width:1200px;margin:auto;padding:22px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit}
+.smallcaps,.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.muted,small{color:var(--muted)}
+.table-felt{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.045), transparent 42%),
+    linear-gradient(145deg, #164a39, #0f2f24 55%, #12392d);
+  border:1px solid rgba(227,191,115,.26);
+  border-radius:28px;
+  box-shadow:var(--shadow), inset 0 0 0 8px rgba(255,255,255,.03), inset 0 0 60px rgba(0,0,0,.28);
+}
+.table-felt::before,
+.table-felt::after{
+  position:absolute;
+  width:126px;height:126px;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:900;
+  color:#1c1510;
+  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold));
+  border:7px dashed rgba(36,24,8,.22);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.table-felt::before{content:"D";right:28px;top:24px;font-size:46px;transform:rotate(12deg)}
+.table-felt::after{content:"♠";left:-26px;bottom:-24px;font-size:54px;opacity:.18;background:linear-gradient(180deg,#fff4d2,#d5a84d);border-style:solid}
+.hero-banner{
+  padding:28px 28px 24px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:18px;
+}
+.banner-content{display:flex;flex-direction:column;gap:14px;min-width:0}
+.jpl-mark{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-badge{
+  width:72px;height:72px;border-radius:18px;
+  background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;place-items:center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  font-size:34px;
+}
+.brand-text h1{font-size:clamp(30px,5vw,52px);line-height:.98;letter-spacing:-1.7px;color:var(--gold-2)}
+.brand-text p{margin-top:6px;color:#d8e1dc;max-width:660px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  background:rgba(0,0,0,.24);
+  border:1px solid rgba(255,255,255,.08);
+  padding:7px 12px;
+  border-radius:999px;
+  color:#e6ece9;
+  backdrop-filter: blur(4px);
+}
+.pill b{color:var(--gold-2)}
+.banner-side{display:grid;gap:10px;align-content:start}
+.card-fan{display:flex;justify-content:flex-end;gap:10px;padding-top:8px}
+.play-card{
+  width:88px;height:122px;border-radius:12px;background:linear-gradient(180deg,#fff,#f1ead9);
+  border:1px solid rgba(0,0,0,.18);box-shadow:0 18px 26px rgba(0,0,0,.26);
+  color:#111;position:relative;padding:10px;font-weight:900;
+}
+.play-card.red{color:var(--red)}
+.play-card:nth-child(1){transform:rotate(-10deg) translateY(10px)}
+.play-card:nth-child(2){transform:rotate(2deg)}
+.play-card:nth-child(3){transform:rotate(11deg) translateY(10px)}
+.play-card .big{position:absolute;inset:auto 0 17px 0;text-align:center;font-size:34px}
+.play-card .corner{font-size:18px;line-height:1.05}
+.meta-chip{
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;
+}
+.meta-chip strong{display:block;color:var(--gold-2);font-size:16px;margin-bottom:4px}
+.section-grid{margin:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile,.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+}
+.tile{
+  position:relative;overflow:hidden;
+}
+.tile::after{
+  content:"";position:absolute;right:-14px;top:-14px;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(227,191,115,.34), transparent 65%);
+}
+.tile strong{display:block;font-size:30px;color:var(--gold-2);margin-top:5px}
+.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.highlight h3{margin:6px 0 4px}
+.highlight .result-line{margin-top:7px;color:#e7ece9}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.nav button, .action-btn, select, input{
+  color:inherit;
+  background:#1a221e;
+  border:1px solid #394840;
+  border-radius:999px;
+  padding:10px 14px;
+}
+.nav button{cursor:pointer}
+.nav button.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#18120b;border-color:var(--gold);font-weight:800}
+input,select{border-radius:12px;background:#141b18}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #9bd1ff;outline-offset:3px}
+.section{display:none}
+.section.active{display:block}
+.section h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:10px}
+.section h2 .icon{font-size:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+tr.lead{background:rgba(227,191,115,.07)}
+td.points{color:var(--gold-2);font-weight:800}
+.name{background:none;border:0;padding:0;text-align:left;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#6b756f;text-underline-offset:3px;cursor:pointer}
+.tag{font-size:11px;color:var(--gold-2);display:block;margin-top:2px}
+.bar{height:7px;background:#2a342f;border-radius:999px;min-width:60px;margin-top:6px;overflow:hidden}
+.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:999px}
+.event{display:grid;grid-template-columns:118px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border:0}
+.upcoming{color:var(--gold-2)}
+.game-btn{padding:9px 12px;border-radius:12px;cursor:pointer}
+.footer{margin:30px 0 10px;color:var(--muted);font-size:12px;text-align:center}
+dialog{width:min(760px,94vw);max-height:90vh;background:var(--panel-2);color:inherit;border:1px solid var(--line);border-radius:20px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.68)}
+.close{float:right;background:#1d2521;border:1px solid var(--line);color:#fff;padding:9px 13px;border-radius:12px;cursor:pointer}
+.statline{display:flex;flex-wrap:wrap;gap:15px;margin:16px 0}
+.statline span{background:#141b18;border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.statline b{color:var(--gold-2)}
+.legend-note{margin-top:8px}
+.subtle{opacity:.9}
+@media (max-width:900px){
+  .hero-banner{grid-template-columns:1fr;gap:14px}
+  .card-fan{justify-content:flex-start}
+  .section-grid{grid-template-columns:1fr 1fr}
+  .highlight-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  main{padding:12px}
+  .hero-banner{padding:18px 16px 14px}
+  .brand-badge{width:58px;height:58px;font-size:28px}
+  .play-card{width:68px;height:96px;padding:8px}.play-card .big{font-size:26px;bottom:12px}.play-card .corner{font-size:15px}
+  .section-grid{grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+  .tile,.panel{padding:13px;border-radius:16px}
+  .tile strong{font-size:24px}
+  .nav{gap:6px}
+  .nav button{font-size:13px;padding:8px 11px}
+  td,th{padding:10px 6px;font-size:13px}
+  .event{grid-template-columns:80px 1fr;gap:8px}
+  .event button{grid-column:2;justify-self:start}
+  .table-felt::before{width:88px;height:88px;font-size:34px;right:10px;top:10px;border-width:5px}
+}
+
+.table-felt::before,.table-felt::after{display:none}
+.hero-banner{grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:12px;padding:28px 24px;text-align:center}
+.banner-content{align-items:center;gap:7px}.banner-content h1{font-size:clamp(28px,5vw,56px);line-height:1;color:var(--gold-2);letter-spacing:-1px}.banner-sub{color:var(--cream)}
+.hand{display:flex;justify-content:center;gap:8px;min-width:0;padding:12px 0}.hand .play-card:nth-child(1){transform:rotate(-9deg)}.hand .play-card:nth-child(2){transform:rotate(9deg)}.play-card .big{inset:0;display:grid;place-items:center}.opposite{position:absolute;right:8px;bottom:8px;transform:rotate(180deg)}
+.dealer{display:grid;place-content:center;width:54px;height:54px;border-radius:50%;background:#f6edda;color:#201d17;border:3px solid #c5a465;box-shadow:0 3px 8px #0007;font-size:22px;font-weight:900;line-height:1}.dealer small{font-size:7px;color:#201d17;letter-spacing:.7px}
+@media(max-width:620px){.hero-banner{grid-template-columns:1fr 1fr;padding:16px 10px;gap:8px}.banner-content{grid-column:1/-1;grid-row:1}.left-hand{grid-column:1;grid-row:2}.right-hand{grid-column:2;grid-row:2}.hand{gap:5px}.hand .play-card{width:58px;height:83px}.hand .play-card .corner{font-size:12px}.hand .play-card .big{font-size:25px}}
+ .page-link{display:inline-block;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:10px 16px;color:var(--gold-2);font-weight:700}.page-link:hover{background:var(--gold);color:#16130d}.finalnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.finalnav a{font-size:14px}.finalgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;align-items:start}.finalgrid .panel{min-width:0}.panel h2{margin-bottom:8px}.panel p{margin:8px 0}.payout{font-weight:800;color:var(--gold-2)}.totalrow{font-weight:800;border-top:2px solid var(--gold)}.chip{display:inline-grid;place-items:center;width:32px;height:32px;border:4px dashed #f5e6bc;border-radius:50%;background:#8c6734;color:white;font-weight:800;font-size:12px;vertical-align:middle;margin-right:6px}.note{color:var(--muted);font-size:13px}.jump{scroll-margin-top:15px} @media(max-width:760px){.finalgrid{grid-template-columns:1fr}.finalnav a{padding:8px 11px}}</style></head><body><main><section class="table-felt hero-banner">
+    <div class="hand left-hand" aria-label="Ace of spades and ace of hearts"><div class="play-card"><div class="corner">A<br>♠</div><div class="big">♠</div><div class="corner opposite">A<br>♠</div></div><div class="play-card red"><div class="corner">A<br>♥</div><div class="big">♥</div><div class="corner opposite">A<br>♥</div></div></div>
+    <div class="banner-content"><div class="eyebrow">2026 Season</div><h1>JPL POKER</h1><p class="banner-sub">Grand Final · 12 December 2026</p><div class="dealer" aria-label="Dealer button">D<small>DEALER</small></div><small>Double chips · Double points · Double buy-in</small></div>
+    <div class="hand right-hand" aria-label="Ten of diamonds and five of clubs"><div class="play-card red"><div class="corner">10<br>♦</div><div class="big">♦</div><div class="corner opposite">10<br>♦</div></div><div class="play-card"><div class="corner">5<br>♣</div><div class="big">♣</div><div class="corner opposite">5<br>♣</div></div></div>
+  </section><nav class="finalnav" aria-label="Page navigation"><a class="page-link" href="index.html">← Season leaderboard</a><a class="page-link" href="final-simulator.html">♠ Grand Final simulator &amp; live tracker →</a><a class="page-link" href="#standings">Standings</a><a class="page-link" href="#season">Season prizes</a><a class="page-link" href="#nightly">Nightly prizes</a><a class="page-link" href="#bounties">Mystery bounty</a><a href="season-review.html" class="page-link">♥ The Year That Was →</a></nav><div class="section-grid"><div class="tile"><div class="eyebrow">Total potential prizes</div><strong>$8,530</strong><small>Maximum 20 players</small></div><div class="tile"><div class="eyebrow">Season prize pool</div><strong>$6,130</strong><small>Estimated · $5,530 confirmed</small></div><div class="tile"><div class="eyebrow">Nightly prize pool</div><strong>$1,400</strong><small>Estimated · $70 per player</small></div><div class="tile"><div class="eyebrow">Mystery bounties</div><strong>$1,000</strong><small>Confirmed cash</small></div></div><section class="panel"><h2>Grand Final · Round 12</h2><p>Saturday 12 December 2026 · Host: Rob · $100 buy-in</p><p>$70 per player goes to the nightly pot and $30 to the season pot. The $300 food allocation has already been deducted from the confirmed season kitty of $5,530.</p><p class="note">All estimated prizes assume 20 attendees; final payouts may change with attendance. Mystery bounty cash is confirmed.</p></section><div class="finalgrid"><section class="panel jump" id="standings"><h2>♠ Leaderboard entering the final</h2><p class="note">Official workbook standings after Round 11. Double points apply at the finale.</p><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Player</th><th>Played</th><th>Points</th></tr></thead><tbody><tr><td>1</td><td>Ryan</td><td>11</td><td class="num payout">161</td></tr><tr><td>2</td><td>Rob</td><td>11</td><td class="num payout">129</td></tr><tr><td>3</td><td>Chase</td><td>10</td><td class="num payout">123</td></tr><tr><td>4</td><td>Keith</td><td>11</td><td class="num payout">119</td></tr><tr><td>5</td><td>Katie</td><td>11</td><td class="num payout">117</td></tr><tr><td>6</td><td>Harry</td><td>11</td><td class="num payout">115</td></tr><tr><td>7</td><td>Matt</td><td>10</td><td class="num payout">108</td></tr><tr><td>8</td><td>Kristen</td><td>11</td><td class="num payout">105</td></tr><tr><td>9</td><td>Nick R</td><td>9</td><td class="num payout">102</td></tr><tr><td>10</td><td>Adam</td><td>10</td><td class="num payout">99</td></tr><tr><td>11</td><td>Nick P</td><td>10</td><td class="num payout">97</td></tr><tr><td>12</td><td>Levi</td><td>11</td><td class="num payout">93</td></tr><tr><td>13</td><td>Shane</td><td>10</td><td class="num payout">88</td></tr><tr><td>14</td><td>Dave</td><td>10</td><td class="num payout">88</td></tr><tr><td>15</td><td>Jeff</td><td>6</td><td class="num payout">78</td></tr><tr><td>16</td><td>Karl</td><td>10</td><td class="num payout">77</td></tr><tr><td>17</td><td>Dylan</td><td>6</td><td class="num payout">73</td></tr><tr><td>18</td><td>Jordan</td><td>11</td><td class="num payout">72</td></tr><tr><td>19</td><td>Craig</td><td>7</td><td class="num payout">61</td></tr><tr><td>20</td><td>Tahlia</td><td>10</td><td class="num payout">51</td></tr></tbody></table></div></section><section class="panel jump" id="season"><h2><span class="chip">$</span>End-of-season prizes</h2><p class="note">Proposed payout structure · all 20 season positions paid · maximum attendance estimate.</p><div class="tablewrap"><table><thead><tr><th>Season finish</th><th>Prize</th></tr></thead><tbody><tr><td>1</td><td class="num payout">$1,500</td></tr><tr><td>2</td><td class="num payout">$800</td></tr><tr><td>3</td><td class="num payout">$650</td></tr><tr><td>4</td><td class="num payout">$500</td></tr><tr><td>5</td><td class="num payout">$400</td></tr><tr><td>6</td><td class="num payout">$350</td></tr><tr><td>7</td><td class="num payout">$300</td></tr><tr><td>8</td><td class="num payout">$250</td></tr><tr><td>9</td><td class="num payout">$230</td></tr><tr><td>10</td><td class="num payout">$200</td></tr><tr><td>11</td><td class="num payout">$170</td></tr><tr><td>12</td><td class="num payout">$150</td></tr><tr><td>13</td><td class="num payout">$130</td></tr><tr><td>14</td><td class="num payout">$110</td></tr><tr><td>15</td><td class="num payout">$90</td></tr><tr><td>16</td><td class="num payout">$80</td></tr><tr><td>17</td><td class="num payout">$70</td></tr><tr><td>18</td><td class="num payout">$60</td></tr><tr><td>19</td><td class="num payout">$50</td></tr><tr><td>20</td><td class="num payout">$40</td></tr><tr class="totalrow"><td colspan="1">Total</td><td class="num payout">$6,130</td></tr></tbody></table></div></section><section class="panel jump" id="nightly"><h2><span class="chip">$</span>Nightly tournament prizes</h2><p>Top three finishers in the Grand Final tournament.</p><p class="note">Estimated cash payouts based on 20 players.</p><div class="tablewrap"><table><thead><tr><th>Nightly finish</th><th>Share</th><th>Prize</th></tr></thead><tbody><tr><td>1</td><td>50%</td><td class="num payout">$700</td></tr><tr><td>2</td><td>28.57%</td><td class="num payout">$400</td></tr><tr><td>3</td><td>21.43%</td><td class="num payout">$300</td></tr><tr class="totalrow"><td colspan="2">Total</td><td class="num payout">$1,400</td></tr></tbody></table></div></section><section class="panel jump" id="bounties"><h2>♦ Mystery bounty</h2><p>19 sealed envelopes for a full 20-player field. Eliminate a player to draw one mystery envelope. The winner does not receive an additional envelope.</p><div class="tablewrap"><table><thead><tr><th>Envelopes</th><th>Prize each</th><th>Subtotal</th></tr></thead><tbody><tr><td>1</td><td>$250</td><td class="num payout">$250</td></tr><tr><td>1</td><td>$150</td><td class="num payout">$150</td></tr><tr><td>2</td><td>$100</td><td class="num payout">$200</td></tr><tr><td>2</td><td>$75</td><td class="num payout">$150</td></tr><tr><td>3</td><td>$50</td><td class="num payout">$150</td></tr><tr><td>2</td><td>$25</td><td class="num payout">$50</td></tr><tr><td>4</td><td>$10</td><td class="num payout">$40</td></tr><tr><td>2</td><td>$5</td><td class="num payout">$10</td></tr><tr><td>2</td><td>Booby prize</td><td class="num payout">$0</td></tr><tr class="totalrow"><td colspan="2">Total</td><td class="num payout">$1,000</td></tr></tbody></table></div><p class="note">17 cash prizes and 2 non-cash booby prizes (e.g. a lolly or better luck next time). No consolation draw. If fewer than 20 players attend, the handling of unused envelopes is to be confirmed.</p></section></div><footer class="footer">JPL Poker · Grand Final 2026 · <a href="index.html">Return to season leaderboard</a></footer></main></body></html>

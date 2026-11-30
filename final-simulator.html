@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JPL | Grand Final Simulator</title><style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0f0d;
+  --bg2:#101915;
+  --felt:#113c2f;
+  --panel:#111715;
+  --panel-2:#161f1b;
+  --line:#2d3a34;
+  --gold:#e3bf73;
+  --gold-2:#ffd98e;
+  --cream:#f5eddc;
+  --muted:#a6b2ab;
+  --red:#a53d45;
+  --shadow:0 18px 45px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(circle at top, rgba(227,191,115,.1), transparent 30%),
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,.035), transparent 20%),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.025), transparent 20%),
+    linear-gradient(180deg,var(--bg),#08100d 28%, #091410 100%);
+  color:#f2f4f1;
+  font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+body::before{
+  content:"♠ ♥ ♣ ♦";
+  position:fixed;
+  right:14px;
+  bottom:8px;
+  letter-spacing:10px;
+  font-size:18px;
+  color:rgba(255,255,255,.07);
+  pointer-events:none;
+}
+main{max-width:1200px;margin:auto;padding:22px}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit}
+.smallcaps,.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.muted,small{color:var(--muted)}
+.table-felt{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center, rgba(255,255,255,.045), transparent 42%),
+    linear-gradient(145deg, #164a39, #0f2f24 55%, #12392d);
+  border:1px solid rgba(227,191,115,.26);
+  border-radius:28px;
+  box-shadow:var(--shadow), inset 0 0 0 8px rgba(255,255,255,.03), inset 0 0 60px rgba(0,0,0,.28);
+}
+.table-felt::before,
+.table-felt::after{
+  position:absolute;
+  width:126px;height:126px;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:900;
+  color:#1c1510;
+  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold));
+  border:7px dashed rgba(36,24,8,.22);
+  box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.table-felt::before{content:"D";right:28px;top:24px;font-size:46px;transform:rotate(12deg)}
+.table-felt::after{content:"♠";left:-26px;bottom:-24px;font-size:54px;opacity:.18;background:linear-gradient(180deg,#fff4d2,#d5a84d);border-style:solid}
+.hero-banner{
+  padding:28px 28px 24px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:18px;
+}
+.banner-content{display:flex;flex-direction:column;gap:14px;min-width:0}
+.jpl-mark{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand-badge{
+  width:72px;height:72px;border-radius:18px;
+  background:linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+  border:1px solid rgba(255,255,255,.12);
+  display:grid;place-items:center;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  font-size:34px;
+}
+.brand-text h1{font-size:clamp(30px,5vw,52px);line-height:.98;letter-spacing:-1.7px;color:var(--gold-2)}
+.brand-text p{margin-top:6px;color:#d8e1dc;max-width:660px}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  background:rgba(0,0,0,.24);
+  border:1px solid rgba(255,255,255,.08);
+  padding:7px 12px;
+  border-radius:999px;
+  color:#e6ece9;
+  backdrop-filter: blur(4px);
+}
+.pill b{color:var(--gold-2)}
+.banner-side{display:grid;gap:10px;align-content:start}
+.card-fan{display:flex;justify-content:flex-end;gap:10px;padding-top:8px}
+.play-card{
+  width:88px;height:122px;border-radius:12px;background:linear-gradient(180deg,#fff,#f1ead9);
+  border:1px solid rgba(0,0,0,.18);box-shadow:0 18px 26px rgba(0,0,0,.26);
+  color:#111;position:relative;padding:10px;font-weight:900;
+}
+.play-card.red{color:var(--red)}
+.play-card:nth-child(1){transform:rotate(-10deg) translateY(10px)}
+.play-card:nth-child(2){transform:rotate(2deg)}
+.play-card:nth-child(3){transform:rotate(11deg) translateY(10px)}
+.play-card .big{position:absolute;inset:auto 0 17px 0;text-align:center;font-size:34px}
+.play-card .corner{font-size:18px;line-height:1.05}
+.meta-chip{
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px;
+}
+.meta-chip strong{display:block;color:var(--gold-2);font-size:16px;margin-bottom:4px}
+.section-grid{margin:20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile,.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));
+  border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);
+}
+.tile{
+  position:relative;overflow:hidden;
+}
+.tile::after{
+  content:"";position:absolute;right:-14px;top:-14px;width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(227,191,115,.34), transparent 65%);
+}
+.tile strong{display:block;font-size:30px;color:var(--gold-2);margin-top:5px}
+.highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.highlight h3{margin:6px 0 4px}
+.highlight .result-line{margin-top:7px;color:#e7ece9}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.nav button, .action-btn, select, input{
+  color:inherit;
+  background:#1a221e;
+  border:1px solid #394840;
+  border-radius:999px;
+  padding:10px 14px;
+}
+.nav button{cursor:pointer}
+.nav button.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#18120b;border-color:var(--gold);font-weight:800}
+input,select{border-radius:12px;background:#141b18}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #9bd1ff;outline-offset:3px}
+.section{display:none}
+.section.active{display:block}
+.section h2{display:flex;align-items:center;gap:10px;font-size:24px;margin-bottom:10px}
+.section h2 .icon{font-size:20px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+tr.lead{background:rgba(227,191,115,.07)}
+td.points{color:var(--gold-2);font-weight:800}
+.name{background:none;border:0;padding:0;text-align:left;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#6b756f;text-underline-offset:3px;cursor:pointer}
+.tag{font-size:11px;color:var(--gold-2);display:block;margin-top:2px}
+.bar{height:7px;background:#2a342f;border-radius:999px;min-width:60px;margin-top:6px;overflow:hidden}
+.bar i{height:100%;display:block;background:linear-gradient(90deg,var(--gold),var(--gold-2));border-radius:999px}
+.event{display:grid;grid-template-columns:118px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.event:last-child{border:0}
+.upcoming{color:var(--gold-2)}
+.game-btn{padding:9px 12px;border-radius:12px;cursor:pointer}
+.footer{margin:30px 0 10px;color:var(--muted);font-size:12px;text-align:center}
+dialog{width:min(760px,94vw);max-height:90vh;background:var(--panel-2);color:inherit;border:1px solid var(--line);border-radius:20px;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.68)}
+.close{float:right;background:#1d2521;border:1px solid var(--line);color:#fff;padding:9px 13px;border-radius:12px;cursor:pointer}
+.statline{display:flex;flex-wrap:wrap;gap:15px;margin:16px 0}
+.statline span{background:#141b18;border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.statline b{color:var(--gold-2)}
+.legend-note{margin-top:8px}
+.subtle{opacity:.9}
+@media (max-width:900px){
+  .hero-banner{grid-template-columns:1fr;gap:14px}
+  .card-fan{justify-content:flex-start}
+  .section-grid{grid-template-columns:1fr 1fr}
+  .highlight-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  main{padding:12px}
+  .hero-banner{padding:18px 16px 14px}
+  .brand-badge{width:58px;height:58px;font-size:28px}
+  .play-card{width:68px;height:96px;padding:8px}.play-card .big{font-size:26px;bottom:12px}.play-card .corner{font-size:15px}
+  .section-grid{grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+  .tile,.panel{padding:13px;border-radius:16px}
+  .tile strong{font-size:24px}
+  .nav{gap:6px}
+  .nav button{font-size:13px;padding:8px 11px}
+  td,th{padding:10px 6px;font-size:13px}
+  .event{grid-template-columns:80px 1fr;gap:8px}
+  .event button{grid-column:2;justify-self:start}
+  .table-felt::before{width:88px;height:88px;font-size:34px;right:10px;top:10px;border-width:5px}
+}
+
+.table-felt::before,.table-felt::after{display:none}
+.hero-banner{grid-template-columns:1fr 1.5fr 1fr;align-items:center;gap:12px;padding:28px 24px;text-align:center}
+.banner-content{align-items:center;gap:7px}.banner-content h1{font-size:clamp(28px,5vw,56px);line-height:1;color:var(--gold-2);letter-spacing:-1px}.banner-sub{color:var(--cream)}
+.hand{display:flex;justify-content:center;gap:8px;min-width:0;padding:12px 0}.hand .play-card:nth-child(1){transform:rotate(-9deg)}.hand .play-card:nth-child(2){transform:rotate(9deg)}.play-card .big{inset:0;display:grid;place-items:center}.opposite{position:absolute;right:8px;bottom:8px;transform:rotate(180deg)}
+.dealer{display:grid;place-content:center;width:54px;height:54px;border-radius:50%;background:#f6edda;color:#201d17;border:3px solid #c5a465;box-shadow:0 3px 8px #0007;font-size:22px;font-weight:900;line-height:1}.dealer small{font-size:7px;color:#201d17;letter-spacing:.7px}
+@media(max-width:620px){.hero-banner{grid-template-columns:1fr 1fr;padding:16px 10px;gap:8px}.banner-content{grid-column:1/-1;grid-row:1}.left-hand{grid-column:1;grid-row:2}.right-hand{grid-column:2;grid-row:2}.hand{gap:5px}.hand .play-card{width:58px;height:83px}.hand .play-card .corner{font-size:12px}.hand .play-card .big{font-size:25px}}
+ .page-link{display:inline-block;text-decoration:none;border:1px solid var(--gold);border-radius:999px;padding:10px 16px;color:var(--gold-2);font-weight:700}.page-link:hover{background:var(--gold);color:#16130d}.finalnav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.finalnav a{font-size:14px}.finalgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;align-items:start}.finalgrid .panel{min-width:0}.panel h2{margin-bottom:8px}.panel p{margin:8px 0}.payout{font-weight:800;color:var(--gold-2)}.totalrow{font-weight:800;border-top:2px solid var(--gold)}.chip{display:inline-grid;place-items:center;width:32px;height:32px;border:4px dashed #f5e6bc;border-radius:50%;background:#8c6734;color:white;font-weight:800;font-size:12px;vertical-align:middle;margin-right:6px}.note{color:var(--muted);font-size:13px}.jump{scroll-margin-top:15px} @media(max-width:760px){.finalgrid{grid-template-columns:1fr}.finalnav a{padding:8px 11px}}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}nav a,button,select{background:#1b2923;color:#f5eddc;border:1px solid #53645b;border-radius:10px;padding:10px 13px}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}nav a{text-decoration:none}section.panel{margin:16px 0;display:block}h2{margin-bottom:10px}p{margin:7px 0}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.controls select{max-width:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stats div{padding:14px;border:1px solid var(--line);border-radius:12px;background:#17251e}.stats strong{display:block;color:var(--gold-2);font-size:24px}.lock{color:#9cdaff;font-weight:700}.move{color:#ffd98e}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:10px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}td:nth-child(2),th:nth-child(2){text-align:left}th{font-size:12px;color:var(--muted)}.banner{padding:30px;text-align:center}.banner h1{font-size:clamp(26px,5vw,46px);color:var(--gold-2)}.banner:before{display:none}.cards{font-size:26px;color:var(--gold-2);letter-spacing:5px}.hint{color:var(--muted);font-size:13px}#message{min-height:24px;color:var(--gold-2)}.attendance{display:flex;flex-wrap:wrap;gap:8px 16px}.attendance label{white-space:nowrap}details{margin:12px 0}summary{cursor:pointer;color:var(--gold-2)}@media(max-width:650px){main{padding:10px}.stats{grid-template-columns:1fr 1fr}.banner{padding:20px 8px}td,th{font-size:12px;padding:8px 6px}.controls select{width:100%}}
+</style></head><body><main><header class="table-felt banner"><div class="cards">A♠ A♥ &nbsp; ♦ &nbsp; 10♦ 5♣</div><div class="eyebrow">JPL POKER · 12 DECEMBER 2026</div><h1>Grand Final Simulator</h1><p>Season projections & live final standings</p></header><nav><a href="index.html">← Season leaderboard</a><a href="grand-final.html">Grand Final prizes</a><a href="season-review.html">♥ The Year That Was →</a></nav><section class="panel"><h2>1 · Set the field</h2><p>All 20 league members selected by default. Confirm attendance before recording results. No guests assumed.</p><details><summary>Change attendance</summary><div id="attendance" class="attendance"></div></details><div class="controls"><label>Projection model <select id="model"><option value="equal">Equal chance of every nightly finish</option><option value="history">Historical performance weighted</option></select></label></div><p class="hint">Simulated odds, not betting odds. Historical model uses smoothed average relative league finishes; neither model accounts for chip stacks or in-game play.</p><div class="stats"><div>Players attending<strong id="field"></strong></div><div>Maximum points<strong id="max"></strong></div><div>Positions recorded<strong id="count"></strong></div></div></section><section class="panel"><h2>2 · Live result entry</h2><p>Record an elimination from last place upwards, or select any unassigned finishing position. Points and projections update automatically.</p><div class="controls"><select id="who" aria-label="Player"></select><select id="place" aria-label="Nightly finishing position"></select><button id="record">Record finish</button><button id="undo">Undo last</button><button id="reset">Reset results</button></div><p id="message" role="status"></p><p class="hint">Results are saved in this browser only; they do not update the public website or workbook. Use on one device during the event.</p><button id="export">Export recorded results CSV</button></section><section class="panel"><h2>3 · Final leaderboard & projections</h2><p id="summary"></p><div class="tablewrap"><table><thead><tr><th>Entering</th><th>Player</th><th>Base pts</th><th>Night finish</th><th>Earned</th><th>Banked total</th><th>Expected rank</th><th>Win chance</th><th>Possible range</th><th>Status</th></tr></thead><tbody id="body"></tbody></table></div><p class="hint">Sorted by expected season rank until every result is entered. Banked total excludes unearned points. Range is exact under the selected field and recorded results, including the wins tie-break. Shared ranks are possible; a locked shared rank does not resolve prize splits.</p><details><summary>Scoring & methodology</summary><p>For N attendees: nightly points = 2 × (N − finish + 1 + bonus), with bonuses 5 / 3 / 1 for first / second / third. Non-attendees earn zero. Winner gains one season win. Rank = 1 + number of players ahead on points, then wins. If both match, ranks are shared, as in the workbook.</p><p>Expected rank is the mean across 12,000 simulated permutations of the remaining nightly positions, conditional on results entered. Equal odds assumes all remaining permutations equally likely; historical weighting uses smoothed relative finishes with exponential weights. Exact range uses maximum bipartite matching to respect unique nightly places, not simulation extremes. A rank is locked only if best and worst possible ranks match.</p></details></section><footer class="footer">JPL Poker · unofficial projections · workbook remains source of truth</footer></main><script>
+const P=[{"name": "Ryan", "rank": 1, "points": 161, "wins": 2, "weight": 1.51754}, {"name": "Rob", "rank": 2, "points": 129, "wins": 0, "weight": 1.21175}, {"name": "Chase", "rank": 3, "points": 123, "wins": 1, "weight": 1.28481}, {"name": "Keith", "rank": 4, "points": 119, "wins": 1, "weight": 1.02761}, {"name": "Katie", "rank": 5, "points": 117, "wins": 0, "weight": 1.11058}, {"name": "Harry", "rank": 6, "points": 115, "wins": 1, "weight": 1.06141}, {"name": "Matt", "rank": 7, "points": 108, "wins": 1, "weight": 1.07406}, {"name": "Kristen", "rank": 8, "points": 105, "wins": 0, "weight": 0.98397}, {"name": "Nick R", "rank": 9, "points": 102, "wins": 0, "weight": 1.24684}, {"name": "Adam", "rank": 10, "points": 99, "wins": 2, "weight": 0.92369}, {"name": "Nick P", "rank": 11, "points": 97, "wins": 0, "weight": 1.03244}, {"name": "Levi", "rank": 12, "points": 93, "wins": 1, "weight": 0.81556}, {"name": "Shane", "rank": 13, "points": 88, "wins": 1, "weight": 0.84693}, {"name": "Dave", "rank": 14, "points": 88, "wins": 0, "weight": 0.93658}, {"name": "Jeff", "rank": 15, "points": 78, "wins": 0, "weight": 1.28176}, {"name": "Karl", "rank": 16, "points": 77, "wins": 0, "weight": 0.80129}, {"name": "Dylan", "rank": 17, "points": 73, "wins": 1, "weight": 1.15838}, {"name": "Jordan", "rank": 18, "points": 72, "wins": 0, "weight": 0.71825}, {"name": "Craig", "rank": 19, "points": 61, "wins": 0, "weight": 0.87941}, {"name": "Tahlia", "rank": 20, "points": 51, "wins": 0, "weight": 0.61521}];
+
+const $=id=>document.getElementById(id), key='jpl-final-2026-v1';let state={att:P.map(p=>p.name),results:[],model:'equal'};try{let s=JSON.parse(localStorage.getItem(key));if(s&&Array.isArray(s.att)&&Array.isArray(s.results))state=s}catch(e){};
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
+function pts(n,k){return k?2*(n-k+1+([0,5,3,1][k]||0)):0}
+function score(p,k,n){return [p.points+pts(n,k),p.wins+(k===1?1:0)]}
+function ahead(a,b){return a[0]>b[0]||a[0]===b[0]&&a[1]>b[1]}
+function match(people,slots,edge){let m=new Map();function visit(p,seen){for(let k of slots){if(seen.has(k)||!edge(p,k))continue;seen.add(k);if(!m.has(k)||visit(m.get(k),seen)){m.set(k,p);return true}}return false}let count=0;for(let p of people)if(visit(p,new Set()))count++;return count}
+function ranges(P,n,fixed,free,slots){return P.map(t=>{let lo=Infinity,hi=0;for(let k of fixed.has(t.name)?[fixed.get(t.name)]:slots){let ts=score(t,k,n),other=free.filter(p=>p!==t),ss=slots.filter(x=>x!==k),base=P.filter(p=>p!==t&&fixed.has(p.name)&&ahead(score(p,fixed.get(p.name),n),ts)).length;let max=match(other,ss,(p,j)=>ahead(score(p,j,n),ts)),not=match(other,ss,(p,j)=>!ahead(score(p,j,n),ts));lo=Math.min(lo,1+base+other.length-not);hi=Math.max(hi,1+base+max)}return [lo,hi]})}
+function simulate(P,n,fixed,free,slots,model){let sums=P.map(()=>0),wins=P.map(()=>0),seed=123456789;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return (seed+1)/4294967297}let runs=free.length?12000:1;for(let i=0;i<runs;i++){let arr=free.map(p=>({p,key:-Math.log(rand())/(model==='history'?p.weight:1)})).sort((a,b)=>a.key-b.key), f=new Map(fixed);arr.forEach((x,j)=>f.set(x.p.name,slots[j]));let scores=P.map(p=>score(p,f.get(p.name),n));scores.forEach((s,j)=>{let r=1+scores.filter(a=>ahead(a,s)).length;sums[j]+=r;if(r===1)wins[j]++})}return sums.map((s,i)=>[s/runs,wins[i]/runs*100])}
+function render(){let n=state.att.length, fixed=new Map(P.filter(p=>!state.att.includes(p.name)).map(p=>[p.name,0]));state.results.forEach(r=>fixed.set(r.name,r.place));let free=P.filter(p=>!fixed.has(p.name)),slots=Array.from({length:n},(_,i)=>i+1).filter(k=>!state.results.some(r=>r.place===k));let rangesNow=ranges(P,n,fixed,free,slots), sim=simulate(P,n,fixed,free,slots,state.model);$('field').textContent=n;$('max').textContent=pts(n,1);$('count').textContent=state.results.length+' / '+n;$('model').value=state.model;let old=$('who').value;$('who').innerHTML=free.map(p=>`<option>${p.name}</option>`).join('');if(free.some(p=>p.name===old))$('who').value=old;$('place').innerHTML=slots.slice().reverse().map(k=>`<option value="${k}">${k}</option>`).join('');$('record').disabled=!free.length;$('undo').disabled=!state.results.length;document.querySelectorAll('#attendance input').forEach(c=>{c.checked=state.att.includes(c.value);c.disabled=!!state.results.length});let rows=P.map((p,i)=>({p,r:rangesNow[i],s:sim[i],k:fixed.get(p.name)})).sort((a,b)=>a.s[0]-b.s[0]||a.p.rank-b.p.rank);$('body').innerHTML=rows.map(({p,r,s,k})=>`<tr><td>${p.rank}</td><td><b>${p.name}</b></td><td>${p.points}</td><td>${k===0?'Absent':k??'Playing'}</td><td>${k===undefined?'—':pts(n,k)}</td><td>${p.points+pts(n,k)}</td><td>${s[0].toFixed(1)}</td><td>${s[1].toFixed(1)}%</td><td>${r[0]===r[1]?r[0]:r.join('–')}</td><td class="${r[0]===r[1]?'lock':'move'}">${r[0]===r[1]?'🔒 Locked':'↔ Can move'}</td></tr>`).join('');$('summary').textContent=rows.filter(x=>x.r[0]===x.r[1]).length+' of '+P.length+' season ranks locked · '+free.length+' players still to record';save()}
+$('attendance').innerHTML=P.map(p=>`<label><input type="checkbox" value="${p.name}"> ${p.name}</label>`).join('');$('attendance').onchange=e=>{let c=e.target;if(c.checked)state.att.push(c.value);else state.att=state.att.filter(x=>x!==c.value);if(!state.att.length)state.att=[c.value];render()};$('model').onchange=e=>{state.model=e.target.value;render()};$('record').onclick=()=>{let name=$('who').value,place=Number($('place').value);if(!name||!place||state.results.some(r=>r.name===name||r.place===place))return;state.results.push({name,place});$('message').textContent=name+' recorded in position '+place;render()};$('undo').onclick=()=>{let r=state.results.pop();$('message').textContent='Undid '+r.name;render()};$('reset').onclick=()=>{if(confirm('Clear all recorded finishes?')){state.results=[];$('message').textContent='Results cleared';render()}};$('export').onclick=()=>{let csv='Player,Nightly finish,Finale points\n'+state.results.map(r=>[r.name,r.place,pts(state.att.length,r.place)].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='JPL-final-results.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();
+</script></body></html>
