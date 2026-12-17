@@ -1,0 +1,65 @@
+header+main nav{display:flex;gap:8px 16px;justify-content:space-between;flex-wrap:wrap}
+header+main nav a{font-size:.91rem;line-height:1.2;padding:16px 0}
+.wire{display:flex;align-items:stretch;margin:18px 0;background:#152820;border-radius:6px;overflow:hidden}
+.wire strong,.wire button{display:grid;place-items:center;background:var(--gold);color:#102019;padding:0 14px;font-size:.8rem;letter-spacing:.08em;white-space:nowrap}
+.wire button{background:#243b32;color:white;cursor:pointer;border:none;letter-spacing:0;font-weight:700;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd667;outline-offset:-3px}
+.lane{flex:1;overflow:hidden;display:flex;align-items:center;white-space:nowrap}
+.track{display:block;padding:10px 0;width:max-content;flex:none;font-weight:600;animation:wire 100s linear infinite}
+@keyframes wire{from{transform:translateX(20px)}to{transform:translateX(-100%)}}
+.splash,.columns{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(250px,1fr);gap:14px}
+.splash:has(.lead:only-child){grid-template-columns:1fr}
+.lead,.next{position:relative;isolation:isolate;padding:clamp(20px,3vw,38px);background:linear-gradient(117deg,#083a2b,#0c583e);border:1px solid #356349;border-radius:14px;overflow:hidden;align-content:center}
+.lead:before{content:"♠";position:absolute;z-index:-1;right:-2%;top:45%;font:440px/1 Georgia;transform:translateY(-50%) rotate(14deg);color:#f0d78914}
+.lead:after{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(130deg,transparent 0 13px,#f2e3b309 13px 14px)}
+.lead h1{font-size:clamp(2.3rem,4.6vw,4.35rem);line-height:1.01;margin:14px 0 20px;max-width:15ch;text-wrap:balance}
+.lead small,.next small{color:var(--gold)}
+.lead p{color:#f5fff4;font-weight:500}
+.next{background:#1a241f;border-color:#5d5436}
+.next h2{margin:10px 0}
+.next strong{display:block;color:#ffe4a7;font:700 clamp(1.32rem,2.4vw,2rem) system-ui;font-variant-numeric:tabular-nums;white-space:nowrap;margin:12px 0}
+.finishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.finishes span{background:#14271f;padding:12px;border-radius:8px;font-weight:650}
+.finishes b{padding:1px 10px;border-right:1px solid #546455;margin-right:8px}
+.finishes span:nth-child(2) b{color:#cddde7}
+.finishes span:nth-child(3) b{color:#efa477}
+.columns{grid-template-columns:1fr 1fr;gap:32px;margin:4px 0 22px}
+.columns section{min-width:0}
+.columns td,.columns th{padding:10px}
+.story{padding:14px 0;border-bottom:1px solid var(--line)}
+.story p{margin:6px 0}
+.intel-editorial section{margin-block:1.25rem}
+.intel-editorial h3,.intel-editorial h4{margin-block:0 .35rem}
+.intel-editorial .story:last-child{border-bottom:0}
+.more{display:inline-block;padding:12px 0}
+.notice{margin-top:16px;white-space:pre-wrap}
+.notice h3,.notice p{margin:6px 0}
+.demo-picker{margin-top:28px}
+.demo-picker a{padding:12px}
+.grid{margin-top:12px}
+@media(max-width:1020px){
+header+main nav{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px;text-align:center}
+header+main nav a{padding:10px 0;min-height:44px;display:grid;align-items:center}
+}
+@media(max-width:760px){
+.columns,.splash{grid-template-columns:100%;gap:12px}
+header+main nav a{font-size:.79rem;overflow-wrap:anywhere}
+.finishes span{font-size:.85rem;padding:10px 5px}
+.finishes b{padding:0 6px;margin-right:4px}
+.next{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;padding:14px}
+.next small,.next p{grid-column:1/-1;margin:0}
+.next h2,.next strong{font-size:1.25rem;margin:0}
+.next strong{grid-column:2;grid-row:2}
+.next .more{padding:6px 0}
+.columns td,.columns th{padding:9px 5px}
+.wire strong,.wire button{font-size:.71rem;padding:6px}
+}
+@media(max-width:420px){
+header+main nav{grid-template-columns:repeat(3,1fr)}
+.finishes b{display:block;border:none}
+.next h2,.next strong{font-size:1.07rem}
+}
+@media(prefers-reduced-motion:reduce){
+.track{animation:none;width:100%;white-space:normal;overflow-wrap:anywhere;padding:8px}
+.wire button{white-space:normal;width:78px}
+}
