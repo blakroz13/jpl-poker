@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JPL Arcade | JPL Poker</title>
+<style>
+:root{color-scheme:dark;--gold:#e3bf73;--gold-2:#ffd98e;--cream:#f5eddc;--muted:#a6b2ab;--line:#2d3a34;--panel:#111715}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#18241b,#0a120f 55%);color:var(--cream);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+main{max-width:1200px;margin:auto;padding:22px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.page-link,.play{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid var(--gold);border-radius:999px;text-decoration:none;color:var(--gold-2);font-weight:750}
+.page-link:hover,.page-link[aria-current],.play{background:var(--gold);color:#16130d}
+.play:hover{background:var(--gold-2)}
+a:focus-visible{outline:2px solid #9bd1ff;outline-offset:3px}
+.hero,.game{border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 45px #0005}
+.hero{padding:clamp(22px,5vw,52px);background:linear-gradient(145deg,#164a39,#0f2f24 55%,#12392d);text-align:center}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--gold-2)}
+.hero p{margin-top:8px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px;margin-block:18px}
+.game{background:var(--panel);padding:clamp(16px,3vw,26px)}
+.game p{max-width:62ch;margin:.5rem 0 1rem}
+.note{max-width:75ch;color:var(--muted);font-size:.9rem}
+@media(max-width:620px){main{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="JPL website">
+    <a class="page-link" href="../">JPL Poker</a>
+    <a class="page-link" href="./" aria-current="page">Arcade</a>
+  </nav>
+  <header class="hero">
+    <h1>JPL Arcade</h1>
+    <p>Take on the Syndicate. Settle the Rivalries.</p>
+  </header>
+  <div class="games">
+    <article class="game" aria-labelledby="heads-up">
+      <h2 id="heads-up">Heads-Up Challenge</h2>
+      <p>Challenge computer-controlled versions of your fellow JPL syndicate members in heads-up No Limit Texas Hold’em. Settle rivalries, enjoy personalised JPL banter and build your own head-to-head record.</p>
+      <a class="play" href="https://blakroz13.github.io/jpl-arcade-holdem-pilot/">Play Now</a>
+    </article>
+  </div>
+  <p class="note">For entertainment only. Chips have no monetary value. Arcade results do not affect official JPL standings, finances or tournament results. Personal records are stored locally on this device and browser.</p>
+</main>
+</body>
+</html>
