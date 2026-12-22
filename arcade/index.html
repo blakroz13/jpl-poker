@@ -19,10 +19,19 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--gold-2)}
 .hero p{margin-top:8px}
 .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:14px;margin-block:18px}
-.game{background:var(--panel);padding:clamp(16px,3vw,26px)}
+.game{display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);padding:clamp(16px,3vw,26px)}
+.heads-up{background:#142c22;border-color:#527155}
+.degenerates{background:#291d33;border-color:#785d83}
+.game-art{display:grid;place-items:center;width:100%;height:clamp(138px,24vw,220px);margin-bottom:16px;border-radius:10px;background:#101913}
+.heads-up .game-art img{width:min(100px,28%);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+.degenerates .game-art{background:#1c1125}
+.degenerates .game-art img{width:min(100% - 20px,360px);max-height:100%;object-fit:contain}
+.game h2{color:var(--gold-2);line-height:1.2}
+.game .subtitle{color:var(--cream);font-weight:700;margin:.3rem 0 0}
 .game p{max-width:62ch;margin:.5rem 0 1rem}
+.game .play{margin-top:auto;min-width:105px;justify-content:center}
 .footer{margin-block:26px 10px;color:var(--muted);font-size:12px;text-align:center}
-.note{max-width:75ch;color:var(--muted);font-size:.9rem}
+.footer p{margin-block:.25rem}
 @media(max-width:620px){main{padding:12px}}
 </style>
 <script defer src="../release.js"></script>
@@ -35,17 +44,30 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;color:var(--gold-2)}
   </nav>
   <header class="hero">
     <h1>JPL Arcade</h1>
-    <p>Take on the Syndicate. Settle the Rivalries.</p>
+    <!-- Seasonal subtitle. Remove this paragraph after the holiday period. -->
+    <p>The Christmas Update</p>
   </header>
   <div class="games">
-    <article class="game" aria-labelledby="heads-up">
+    <article class="game heads-up" aria-labelledby="heads-up">
+      <div class="game-art"><img src="artwork/heads-up.webp" alt=""></div>
       <h2 id="heads-up">Heads-Up Challenge</h2>
-      <p>Challenge computer-controlled versions of your fellow JPL syndicate members in heads-up No Limit Texas Hold’em. Settle rivalries, enjoy personalised JPL banter and build your own head-to-head record.</p>
+      <p class="subtitle">Texas Hold'em &amp; No Limit Omaha</p>
+      <p>21 opponents. Two poker variants. Same ridiculous rivalries.</p>
       <a class="play" href="https://blakroz13.github.io/jpl-arcade-holdem-pilot/">Play Now</a>
     </article>
+    <article class="game degenerates" aria-labelledby="degenerates">
+      <div class="game-art"><img src="artwork/degenerates.webp" alt=""></div>
+      <h2 id="degenerates">JPL: The Degenerates</h2>
+      <p class="subtitle">JPL's pub pokie simulator</p>
+      <p>Pocket Aces, Hold &amp; Spin and authentic JPL banter.</p>
+      <a class="play" href="./degenerates/">Play Now</a>
+    </article>
   </div>
-  <p class="note">For entertainment only. Chips have no monetary value. Arcade results do not affect official JPL standings, finances or tournament results. Personal records are stored locally on this device and browser.</p>
-  <footer class="footer" data-release-version></footer>
+  <footer class="footer">
+    <p>Entertainment only. No real money.</p>
+    <p>Created by Edinburgh Manor Studios.</p>
+    <p data-release-version></p>
+  </footer>
 </main>
 </body>
 </html>
