@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>JPL: The Degenerates</title>
+  <link rel="stylesheet" href="gate.css">
+  <script type="module" src="gameplay/entry.mjs"></script>
+</head>
+<body>
+  <main id="gate" class="gate">
+    <p class="eyebrow">JPL Arcade · Adults only</p>
+    <h1 data-brand="title"></h1>
+    <p class="tagline" data-brand="tagline"></p>
+    <h2>Are you 18 years of age or older?</h2>
+    <p>JPL: The Degenerates is exclusively for adult JPL members aged 18 or older. It contains simulated gambling and adult humour.</p>
+    <p>JPL Dollars are free fictional credits with no monetary value. They cannot be purchased, transferred or redeemed.</p>
+    <div class="gate-actions">
+      <button type="button" id="enter">I am an adult JPL member</button>
+      <a id="exit">No, leave</a>
+    </div>
+    <p class="muted">By entering, you declare that you are a JPL member aged 18 or older. This declaration does not independently verify your age or membership.</p>
+    <a id="back-to-arcade" href="../">Back to JPL Arcade</a>
+    <p class="muted" data-brand="studio"></p>
+    <p class="muted">Awards and probabilities are provisional.</p>
+    <p id="gate-status" role="status"></p>
+    <noscript>JavaScript is needed to play The Degenerates.</noscript>
+  </main>
+  <div id="app" hidden></div>
+</body>
+</html>
