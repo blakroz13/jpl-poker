@@ -18,6 +18,10 @@ start(async (outlet, machine) => {
   await mountGameplay(outlet, machine, { configuration: reviewConfiguration, autoStart: true })
   const back = document.querySelector('#back-to-arcade[href]')
   if (back) {
+    const headerLink = back.cloneNode(true)
+    headerLink.id = 'gameplay-header-back-to-arcade'
+    headerLink.textContent = 'Back to Arcade'
+    outlet.querySelector('.title').prepend(headerLink)
     const link = back.cloneNode(true)
     link.id = 'gameplay-back-to-arcade'
     outlet.querySelector('[data-screen="help"]').append(link)
