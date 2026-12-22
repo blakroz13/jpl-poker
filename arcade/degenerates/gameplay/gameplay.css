@@ -118,9 +118,12 @@
 }
 @media (max-width: 599px) and (orientation: portrait) {
   .shell:has(.machine[data-gameplay]:not([hidden])) {
-    padding-top: max(4px, env(safe-area-inset-top));
-    padding-bottom: max(4px, env(safe-area-inset-bottom));
-    width: calc(100% - max(8px, env(safe-area-inset-left)) - max(8px, env(safe-area-inset-right)));
+    --machine-top: max(4px, env(safe-area-inset-top));
+    --machine-bottom: max(4px, env(safe-area-inset-bottom));
+    --machine-gutter: max(2.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding-top: var(--machine-top);
+    padding-bottom: var(--machine-bottom);
+    width: calc(100% - 2 * var(--machine-gutter));
   }
   .shell:has(.machine[data-gameplay]:not([hidden])) .title {
     margin: 0 auto 3px;
@@ -140,9 +143,23 @@
     z-index: 5;
   }
   .machine[data-gameplay] {
+    --machine-chrome: 240px;
+    --cabinet-min-width: 220px;
     filter: none;
   }
-  .machine[data-gameplay] .gameplay-stage { width: min(100%, clamp(220px, 37dvh, 330px)); margin: auto; }
+  .machine[data-gameplay]:has(#gameplay-banner:not([hidden])) { --machine-chrome: 282px; }
+  .machine[data-gameplay]:has(#gameplay-reveal-skip:not([hidden])) { --machine-chrome: 326px; }
+  .machine[data-gameplay]:has(#gameplay-banner:not([hidden]) #gameplay-banner-parent:not([hidden])) {
+    --machine-chrome: 342px;
+    --cabinet-min-width: 200px;
+  }
+  .machine[data-gameplay] .gameplay-stage {
+    /* Convert the remaining cabinet height to width using its existing aspect ratio. */
+    width: min(100%, max(var(--cabinet-min-width), calc(
+      (100dvh - var(--machine-chrome) - var(--machine-top) - var(--machine-bottom)) * 1000 / 1063
+    )));
+    margin: auto;
+  }
   .machine[data-gameplay] #gameplay-banner {
     position: static;
     flex-wrap: nowrap;
